@@ -1,0 +1,41 @@
+# Task 2 — Legacy Trust Bank Phase 1 scope
+
+**Phase 1 will pilot digital promise-to-pay capture (O-02) for a limited group of eligible customers with overdue accounts.** A customer will be able to verify their identity, review their account, record an amount and date they intend to pay, and receive confirmation. If they need help or their case requires specialist judgement, a representative will take ownership with the relevant history already available.
+
+The pilot will answer two questions before Legacy Trust expands the service: **does it increase actual collections, and can it do so without creating extra work or missed follow-ups for Collections?**
+
+## 1. Included capabilities
+
+| Capability | Phase 1 scope | Justification |
+|---|---|---|
+| Identity verification and eligibility | Verify the customer before displaying account information. Apply agreed pilot eligibility rules. If verification fails, offer an assisted route without disclosing account details. | Limits the pilot to its intended cohort and gives customers a way forward when self-service is unavailable. |
+| Account summary | Show the relevant account, overdue balance and available next action. If the account cannot be matched reliably or the customer disputes the balance, offer representative support. | Customers need to understand what they owe before making a promise. An unreliable balance creates a risk of incorrect commitments and repeat calls. |
+| Promise-to-pay capture and confirmation | Let an eligible customer enter an amount and date, review them and submit once. Show what was recorded and what happens next. Display success only after the promise has been saved, and prevent a retry from creating a duplicate. | Delivers the top-ranked Week 1 opportunity and Gareth’s priority. Keeping a promise distinct from a payment also gives Daniel a reliable basis for measuring outcomes. |
+| Representative handoff and exception handling | Cover requests for help, hardship or vulnerability, disputes and failed submissions. Show the receiving representative what the customer completed, where they stopped and why the case was referred. Assign a named owner and due date. Map compliance/legal review and manager intervention where required. | Gareth identified incomplete handoffs as a reason staff return to spreadsheets. A named owner and due date address the existing risk of callbacks being missed between shifts. |
+| Essential integration and audit trail | Retrieve the minimum account history needed and make the saved promise or referral visible in the representative’s workflow without re-keying. Record the case reference, action, timestamp, outcome and ownership changes. | Gives staff a record they can trust and lets Finance and Compliance reconstruct what happened. This directly addresses the ADKAR risk that representatives keep a parallel spreadsheet. |
+| Pilot reporting | Give managers a view of uptake, completed journeys, actual collections, handling time per account, missed follow-ups, and open or overdue exceptions. Review repeat contacts, complaints and evidence of spreadsheet workarounds alongside these figures. | Shows whether the portal reduces total effort or shifts it downstream. Daniel and Gareth can review performance without asking representatives to compile another spreadsheet. |
+
+## 2. Exclusions and trade-offs
+
+| Deferred capability | Reason for exclusion |
+|---|---|
+| **O-01 — Payment-plan selection** | Ranked second, with **82.40% base-case incremental gross cash recovery ROI** after allowing for overlap with O-02. It introduces affordability decisions and vulnerability safeguards. Reassess once O-02 results, incremental costs and handling rules are validated. |
+| **O-03 — Full automated case routing and specialist decisions** | The quantified capacity benefit did not cover first-year cost. Phase 1 includes the handoff needed to keep a customer safe and a case owned. Specialists retain responsibility for hardship, disputed balances and other cases requiring judgement. |
+| **O-04 — Full legacy-system synchronisation** | The Week 1 estimate did not justify the cost of broad synchronisation. Phase 1 requires only the data exchange needed to verify the account, record the outcome and make it visible to staff. |
+| **O-05 — Automated reminder campaigns** | The estimated capacity benefit did not cover first-year cost. Recording a due date and making overdue work visible addresses the immediate follow-up risk with a smaller build. |
+| **Taking payments in the portal and bank-wide rollout** | O-02 tests whether capturing a promise improves subsequent collections. Existing payment channels can support that test, provided Finance can match payments to pilot accounts. Expansion depends on measured results and working safeguards. |
+
+## 3. Assumptions, dependencies and risks
+
+| Assumption, dependency or constraint | Risk if it fails | Validation or mitigation |
+|---|---|---|
+| The 20-year-old collections database can provide sufficiently current balances and history, and reliably record a promise or referral. | Customers see stale information, or staff must re-key submissions. | Before committing to a live pilot, test an account lookup, a successful submission and a failed or retried submission end to end. Verify exactly what the representative sees in each case. |
+| Compliance, Legal and Collections can agree eligibility, verification and escalation rules. Receiving teams have capacity to own referrals. | A sensitive case enters self-service or sits unowned after referral. | Confirm the rules and receiving teams before go-live. Walk through hardship, dispute and manager-intervention cases with Gareth and the appropriate reviewers. Trace each approved route from workflow to backlog story and prototype. |
+| Customers can understand the proposed journey and representatives can use it without extra effort. Customer readiness is currently inferred from staff observations. | Customers call for clarification or representatives continue using shadow spreadsheets. | Test a routine journey and a “needs help” journey. Ask customers to explain the outcome and next step unaided, subject to approved access. Label colleague walkthroughs as proxy tests. Ask representatives to pick up a case without re-keying or asking the customer to repeat information. |
+| Finance can identify a comparable eligible cohort, match actual payments and validate costs. | Apparent gains reflect different account mixes or payments arriving earlier. Promises recorded could be mistaken for cash recovered. | Capture a pre-launch baseline and compare eligible cohorts over the same collection window. Confirm how much of the £8m monthly recovery baseline applies to the cohort, whether uplift assumptions apply to participants or the whole book, and whether the estimated cost covers all pilot controls. |
+
+## 4. Why this scope is credible and feasible
+
+The Week 1 ranking supports **testing O-02 first**. The revised base case projected **£228,000 in additional gross collections against £93,500 in estimated first-year cost**, with **143.85% gross cash recovery ROI** and payback in month eight. The conservative scenario produced only **£6,875 against £122,187.50 in cost**, making immediate rollout difficult to defend. The bank’s reported **15% revenue loss** explains the urgency, but the model measures gross collections. Any claim about profit or recovered revenue would require separate evidence.
+
+The scope is feasible to prototype because it centres on one customer action and a bounded set of exception paths. **Live feasibility depends on proving the legacy integration, case ownership and reporting.** Before launch, Daniel and Gareth should agree thresholds for collections, handling time, missed follow-ups and adoption. Pause if results are flat or unreliable, exceptions accumulate without owners, or representatives return to workarounds. Expand only when actual incremental collections cover validated costs and the pilot shows that customers and staff can complete both routine and exception journeys.
