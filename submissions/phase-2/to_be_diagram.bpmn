@@ -1,0 +1,762 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="Definitions_SmartRecovery" targetNamespace="https://legacytrust.example/smart-recovery" exporter="BPMN 2.0" exporterVersion="2.0">
+  <bpmn:process id="Process_SmartRecovery" name="Smart-Recovery | Phase 1 promise-to-pay pilot" isExecutable="false">
+    <bpmn:documentation>Business process only; not an executable automation. O-02 pilot only. No online payments, payment-plan selection, automated reminders, automated specialist routing or full synchronisation. Eligibility and inactivity rules require approval. Manager escalation is manual; compliance/legal routing and ownership are open dependencies for Daniel. A promise is not a payment. V4: bounded manual manager referral retries (proposed 2 retries), senior operations escalation on exhaustion, and differentiated verified draft abandonment with permitted assisted review. Draft storage, approved contact rules, retry limit, escalation channel and SLA require confirmation; no automated reminders or full sync.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_C" name="Customer">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Identify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Choose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Capture</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TimeoutID</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Link_TimeoutID</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TimeoutChoose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Link_TimeoutChoose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TimeoutCapture</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Link_TimeoutCapture</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_P" name="Smart-Recovery portal">
+        <bpmn:flowNodeRef>Verify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Verified</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SafeHelp</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>VerificationEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Summary</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Eligible</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Choice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Validate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Saved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Confirm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Complete</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PlanQuery</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>PlanUnavailable</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>MergeHelp1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>MergeHelp2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>MergeHelp</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Prepare</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>AbandonLink</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>LogAbandon</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>AbandonEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>OverdueStatus</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>NoOverdue</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>NoOverdueEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>BalanceUnknown</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>BalanceUnknownCatch</bpmn:flowNodeRef>
+      <bpmn:flowNodeRef>WarmEligible</bpmn:flowNodeRef><bpmn:flowNodeRef>WarmDraft</bpmn:flowNodeRef><bpmn:flowNodeRef>WarmThrow</bpmn:flowNodeRef><bpmn:flowNodeRef>WarmCatch</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="Lane_R" name="Recovery representative">
+        <bpmn:flowNodeRef>Accept</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Assign</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Escalation</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>HandoffEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ManagerReferral</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ManagerEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>LegalPending</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>LegalEnd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ManagerDelivered</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>RetainManagerCase</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ManagerRetryEnd</bpmn:flowNodeRef>
+      <bpmn:flowNodeRef>RetryLimit</bpmn:flowNodeRef><bpmn:flowNodeRef>RetryDue</bpmn:flowNodeRef><bpmn:flowNodeRef>SeniorEscalate</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Portal entry">
+      <bpmn:outgoing>F01</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:userTask id="Identify" name="Enter verification details">
+      <bpmn:documentation>No account information or post-verification action is available before identity verification.</bpmn:documentation>
+      <bpmn:incoming>F01</bpmn:incoming><bpmn:outgoing>F02</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="Verify" name="Verify identity">
+      <bpmn:incoming>F02</bpmn:incoming><bpmn:outgoing>F03</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Verified" name="Identity verified?" gatewayDirection="Diverging">
+      <bpmn:incoming>F03</bpmn:incoming><bpmn:outgoing>F04</bpmn:outgoing><bpmn:outgoing>F06</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="SafeHelp" name="Show secure contact guidance">
+      <bpmn:documentation>No account details disclosed. Customer may use existing secure assistance channel.</bpmn:documentation>
+      <bpmn:incoming>F04</bpmn:incoming><bpmn:outgoing>F05</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="VerificationEnd" name="Verification failed">
+      <bpmn:incoming>F05</bpmn:incoming></bpmn:endEvent>
+    <bpmn:serviceTask id="Summary" name="Display account and overdue balance [M1]">
+      <bpmn:documentation>Read authorised account details via essential pilot integration.</bpmn:documentation>
+      <bpmn:incoming>F06</bpmn:incoming><bpmn:outgoing>F07</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Eligible" name="Pilot eligible?" gatewayDirection="Diverging">
+      <bpmn:documentation>Apply agreed pilot eligibility rules after checking for an outstanding overdue balance. Record the specific reason for ineligibility and pass it to assisted service. Detailed criteria require approval.</bpmn:documentation>
+      <bpmn:incoming>F37</bpmn:incoming><bpmn:outgoing>F08</bpmn:outgoing><bpmn:outgoing>F09</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Choose" name="Choose promise, plan query or help">
+      <bpmn:documentation>Only available after successful verification and pilot eligibility. Provide an accessible way to request support, including hardship, vulnerability, disputes or payment-plan queries.</bpmn:documentation>
+      <bpmn:incoming>F08</bpmn:incoming><bpmn:outgoing>F10</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Choice" name="Promise to pay?" gatewayDirection="Diverging">
+      <bpmn:incoming>F10</bpmn:incoming><bpmn:outgoing>F11</bpmn:outgoing><bpmn:outgoing>F12</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="Capture" name="Enter promise amount and date">
+      <bpmn:documentation>Collect amount and intended payment date; no payment is collected. A verified, entered amount may be available as unsubmitted draft context only where approved data capture, retention and access rules permit; capture must not create a payment promise. If inactivity occurs, log and classify the abandonment.</bpmn:documentation>
+      <bpmn:incoming>F11</bpmn:incoming><bpmn:outgoing>F15</bpmn:outgoing></bpmn:userTask>
+    <bpmn:serviceTask id="Validate" name="Validate and save promise [M2]">
+      <bpmn:documentation>Apply approved amount/date rules, prevent duplicate writes, record timestamp and reference. A failed validation or write must not generate a success confirmation.</bpmn:documentation>
+      <bpmn:incoming>F15</bpmn:incoming><bpmn:outgoing>F16</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Saved" name="Promise saved?" gatewayDirection="Diverging">
+      <bpmn:incoming>F16</bpmn:incoming><bpmn:outgoing>F17</bpmn:outgoing><bpmn:outgoing>F18</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Confirm" name="Show saved promise confirmation [M3]">
+      <bpmn:documentation>Display amount, promised date and reference. Clearly state no payment has been taken.</bpmn:documentation>
+      <bpmn:incoming>F17</bpmn:incoming><bpmn:outgoing>F19</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="Complete" name="Promise recorded">
+      <bpmn:incoming>F19</bpmn:incoming></bpmn:endEvent>
+    <bpmn:exclusiveGateway id="PlanQuery" name="Payment-plan query?" gatewayDirection="Diverging">
+      <bpmn:incoming>F12</bpmn:incoming><bpmn:outgoing>F13</bpmn:outgoing><bpmn:outgoing>F14</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="PlanUnavailable" name="Explain no self-service payment plan">
+      <bpmn:documentation>All payment-plan requests, including ineligible cases, go to existing assisted service. Carry the restriction reason and any known specific ineligibility reason into the hand-off. No plan eligibility engine or selection is introduced.</bpmn:documentation>
+      <bpmn:incoming>F14</bpmn:incoming><bpmn:outgoing>F30</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="MergeHelp1" name="" gatewayDirection="Converging">
+      <bpmn:incoming>F09</bpmn:incoming><bpmn:incoming>F13</bpmn:incoming><bpmn:incoming>F44</bpmn:incoming><bpmn:outgoing>F29</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="MergeHelp2" name="" gatewayDirection="Converging">
+      <bpmn:incoming>F29</bpmn:incoming><bpmn:incoming>F30</bpmn:incoming><bpmn:outgoing>F31</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="MergeHelp" name="" gatewayDirection="Converging">
+      <bpmn:incoming>F18</bpmn:incoming><bpmn:incoming>F31</bpmn:incoming><bpmn:incoming>F48</bpmn:incoming><bpmn:outgoing>F20</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Prepare" name="Prepare hand-off: context and reason [M4]">
+      <bpmn:documentation>Include verified account reference, journey history, specific pilot ineligibility reason or payment-plan restriction reason when applicable, failed submission details if relevant, and permitted hardship/support indicators. If a reason is unknown, explicitly flag it for representative review. Use existing representative queue; no automated specialist routing. For late abandonment, include permitted unconfirmed draft amount and abandonment reason; never treat this as a saved promise.</bpmn:documentation>
+      <bpmn:incoming>F20</bpmn:incoming><bpmn:outgoing>F21</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:userTask id="Accept" name="Review context and accept case">
+      <bpmn:documentation>Review the specific ineligibility or payment-plan restriction reason alongside the verified account context, and assess hardship, vulnerability, disputes and potential compliance/legal or manager-intervention needs using existing human judgement. Saved promise data source and hand-off access remain open dependencies. For late abandonment, assess whether human follow-up is appropriate and permitted; do not treat the draft as a commitment or send an automated reminder.</bpmn:documentation>
+      <bpmn:incoming>F21</bpmn:incoming><bpmn:outgoing>F22</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="Assign" name="Record owner and follow-up due date [M5]">
+      <bpmn:documentation>Representative retains named ownership and follow-up responsibility until a confirmed transfer; record due date.</bpmn:documentation>
+      <bpmn:incoming>F22</bpmn:incoming><bpmn:outgoing>F23</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="Escalation" name="Escalation required?" gatewayDirection="Diverging">
+      <bpmn:documentation>Human decision. Apply existing approved procedures. Legal/manager thresholds and precedence are not specified in this model; Daniel must confirm the legal route.</bpmn:documentation>
+      <bpmn:incoming>F23</bpmn:incoming><bpmn:outgoing>F32</bpmn:outgoing><bpmn:outgoing>F33</bpmn:outgoing><bpmn:outgoing>F35</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:endEvent id="HandoffEnd" name="Assisted hand-off complete">
+      <bpmn:incoming>F32</bpmn:incoming></bpmn:endEvent>
+    <bpmn:userTask id="ManagerReferral" name="Send actionable manager task">
+      <bpmn:documentation>Manually assign an actionable task to the manager via the existing approved channel, including case reference, escalation reason, required action, due date and current owner. Confirm task delivery; representative retains ownership until the manager accepts responsibility. No automated routing or manager decision workflow. Count each delivery attempt, including the initial attempt. Retry only on the bounded retry path; check for prior delivery and avoid duplicates.</bpmn:documentation>
+      <bpmn:incoming>F33</bpmn:incoming><bpmn:incoming>F50</bpmn:incoming><bpmn:outgoing>F34</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="ManagerEnd" name="Manager task delivered; acceptance pending">
+      <bpmn:incoming>F41</bpmn:incoming></bpmn:endEvent>
+    <bpmn:userTask id="LegalPending" name="Flag compliance / legal review – route TBD">
+      <bpmn:documentation>Record reason and retain representative ownership; do not progress self-service or assume a legal routing destination. Daniel to confirm routing, owner, criteria and follow-up requirements. This is a design dependency, not a completed legal hand-off.</bpmn:documentation>
+      <bpmn:incoming>F35</bpmn:incoming><bpmn:outgoing>F36</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="LegalEnd" name="Legal route pending confirmation">
+      <bpmn:incoming>F36</bpmn:incoming></bpmn:endEvent>
+    <bpmn:boundaryEvent id="TimeoutID" name="" attachedToRef="Identify" cancelActivity="true">
+      <bpmn:documentation>Interrupting inactivity timeout. Duration requires approval. No return to the active journey.</bpmn:documentation>
+      <bpmn:outgoing>F24</bpmn:outgoing><bpmn:timerEventDefinition id="Timer_TimeoutID"/>
+    </bpmn:boundaryEvent>
+    <bpmn:intermediateThrowEvent id="Link_TimeoutID" name="Abandonment">
+      <bpmn:documentation>Continue at the matching Abandonment catch link in the portal lane.</bpmn:documentation>
+      <bpmn:incoming>F24</bpmn:incoming><bpmn:linkEventDefinition id="LinkDef_TimeoutID" name="Abandonment"/>
+    </bpmn:intermediateThrowEvent>
+    <bpmn:boundaryEvent id="TimeoutChoose" name="" attachedToRef="Choose" cancelActivity="true">
+      <bpmn:documentation>Interrupting inactivity timeout. Duration requires approval. No return to the active journey.</bpmn:documentation>
+      <bpmn:outgoing>F25</bpmn:outgoing><bpmn:timerEventDefinition id="Timer_TimeoutChoose"/>
+    </bpmn:boundaryEvent>
+    <bpmn:intermediateThrowEvent id="Link_TimeoutChoose" name="Abandonment">
+      <bpmn:documentation>Continue at the matching Abandonment catch link in the portal lane.</bpmn:documentation>
+      <bpmn:incoming>F25</bpmn:incoming><bpmn:linkEventDefinition id="LinkDef_TimeoutChoose" name="Abandonment"/>
+    </bpmn:intermediateThrowEvent>
+    <bpmn:boundaryEvent id="TimeoutCapture" name="" attachedToRef="Capture" cancelActivity="true">
+      <bpmn:documentation>Interrupting inactivity timeout. Duration requires approval. No return to the active journey.</bpmn:documentation>
+      <bpmn:outgoing>F26</bpmn:outgoing><bpmn:timerEventDefinition id="Timer_TimeoutCapture"/>
+    </bpmn:boundaryEvent>
+    <bpmn:intermediateThrowEvent id="Link_TimeoutCapture" name="Abandonment">
+      <bpmn:documentation>Continue at the matching Abandonment catch link in the portal lane.</bpmn:documentation>
+      <bpmn:incoming>F26</bpmn:incoming><bpmn:linkEventDefinition id="LinkDef_TimeoutCapture" name="Abandonment"/>
+    </bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="AbandonLink" name="Abandonment">
+      <bpmn:documentation>Continuation from any of the three inactivity exits; no loop back into the main path.</bpmn:documentation>
+      <bpmn:outgoing>F27</bpmn:outgoing><bpmn:linkEventDefinition id="LinkDef_AbandonCatch" name="Abandonment"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="LogAbandon" name="Log abandonment and last step [M6]">
+      <bpmn:documentation>Record inactivity and last completed step once for M6. Pre-verification logs must not include unauthorised account data. For a verified customer, distinguish whether a promise amount was entered and is available as permitted draft context. Do not create a promise, imply commitment, or send automated reminders. Record draft stage and review disposition; retention and access require approval.</bpmn:documentation>
+      <bpmn:incoming>F27</bpmn:incoming><bpmn:outgoing>F28</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="AbandonEnd" name="Abandoned; no assisted review">
+      <bpmn:incoming>F45</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="F01" sourceRef="Start" targetRef="Identify"/>
+    <bpmn:sequenceFlow id="F02" sourceRef="Identify" targetRef="Verify"/>
+    <bpmn:sequenceFlow id="F03" sourceRef="Verify" targetRef="Verified"/>
+    <bpmn:sequenceFlow id="F04" sourceRef="Verified" targetRef="SafeHelp" name="No"/>
+    <bpmn:sequenceFlow id="F05" sourceRef="SafeHelp" targetRef="VerificationEnd"/>
+    <bpmn:sequenceFlow id="F06" sourceRef="Verified" targetRef="Summary" name="Yes"/>
+    <bpmn:sequenceFlow id="F08" sourceRef="Eligible" targetRef="Choose" name="Yes"/>
+    <bpmn:sequenceFlow id="F09" sourceRef="Eligible" targetRef="MergeHelp1" name="No – assisted service"/>
+    <bpmn:sequenceFlow id="F10" sourceRef="Choose" targetRef="Choice"/>
+    <bpmn:sequenceFlow id="F11" sourceRef="Choice" targetRef="Capture" name="Yes"/>
+    <bpmn:sequenceFlow id="F12" sourceRef="Choice" targetRef="PlanQuery" name="No"/>
+    <bpmn:sequenceFlow id="F13" sourceRef="PlanQuery" targetRef="MergeHelp1" name="No – help / dispute"/>
+    <bpmn:sequenceFlow id="F14" sourceRef="PlanQuery" targetRef="PlanUnavailable" name="Yes"/>
+    <bpmn:sequenceFlow id="F15" sourceRef="Capture" targetRef="Validate"/>
+    <bpmn:sequenceFlow id="F16" sourceRef="Validate" targetRef="Saved"/>
+    <bpmn:sequenceFlow id="F17" sourceRef="Saved" targetRef="Confirm" name="Yes"/>
+    <bpmn:sequenceFlow id="F18" sourceRef="Saved" targetRef="MergeHelp" name="No – failed submission"/>
+    <bpmn:sequenceFlow id="F19" sourceRef="Confirm" targetRef="Complete"/>
+    <bpmn:sequenceFlow id="F20" sourceRef="MergeHelp" targetRef="Prepare"/>
+    <bpmn:sequenceFlow id="F21" sourceRef="Prepare" targetRef="Accept"/>
+    <bpmn:sequenceFlow id="F22" sourceRef="Accept" targetRef="Assign"/>
+    <bpmn:sequenceFlow id="F23" sourceRef="Assign" targetRef="Escalation"/>
+    <bpmn:sequenceFlow id="F24" sourceRef="TimeoutID" targetRef="Link_TimeoutID"/>
+    <bpmn:sequenceFlow id="F25" sourceRef="TimeoutChoose" targetRef="Link_TimeoutChoose"/>
+    <bpmn:sequenceFlow id="F26" sourceRef="TimeoutCapture" targetRef="Link_TimeoutCapture"/>
+    <bpmn:sequenceFlow id="F27" sourceRef="AbandonLink" targetRef="LogAbandon"/>
+    <bpmn:sequenceFlow id="F28" sourceRef="LogAbandon" targetRef="WarmEligible"/>
+    <bpmn:sequenceFlow id="F29" sourceRef="MergeHelp1" targetRef="MergeHelp2"/>
+    <bpmn:sequenceFlow id="F30" sourceRef="PlanUnavailable" targetRef="MergeHelp2"/>
+    <bpmn:sequenceFlow id="F31" sourceRef="MergeHelp2" targetRef="MergeHelp"/>
+    <bpmn:sequenceFlow id="F32" sourceRef="Escalation" targetRef="HandoffEnd" name="No – standard assistance"/>
+    <bpmn:sequenceFlow id="F33" sourceRef="Escalation" targetRef="ManagerReferral" name="Manager intervention"/>
+    <bpmn:sequenceFlow id="F35" sourceRef="Escalation" targetRef="LegalPending" name="Compliance / legal"/>
+    <bpmn:sequenceFlow id="F36" sourceRef="LegalPending" targetRef="LegalEnd"/>
+    <bpmn:exclusiveGateway id="OverdueStatus" name="Overdue balance outstanding?" gatewayDirection="Diverging">
+      <bpmn:documentation>Use authorised current account data. Only a confirmed zero overdue balance or settled status takes the no-overdue route. If data is uncertain or inconsistent, do not assert settlement; send to existing assisted service for review.</bpmn:documentation>
+      <bpmn:incoming>F07</bpmn:incoming><bpmn:outgoing>F37</bpmn:outgoing><bpmn:outgoing>F38</bpmn:outgoing><bpmn:outgoing>F40</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="NoOverdue" name="Show no overdue balance / settled status">
+      <bpmn:documentation>Explain that no overdue payment is required and do not create a collections case or payment promise. Offer existing general support guidance if needed, outside this collections process.</bpmn:documentation>
+      <bpmn:incoming>F38</bpmn:incoming><bpmn:outgoing>F39</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:endEvent id="NoOverdueEnd" name="No collections action needed">
+      <bpmn:incoming>F39</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="F07" sourceRef="Summary" targetRef="OverdueStatus"/>
+    <bpmn:sequenceFlow id="F37" sourceRef="OverdueStatus" targetRef="Eligible" name="Yes"/>
+    <bpmn:sequenceFlow id="F38" sourceRef="OverdueStatus" targetRef="NoOverdue" name="No – confirmed"/>
+    <bpmn:sequenceFlow id="F39" sourceRef="NoOverdue" targetRef="NoOverdueEnd"/>
+    <bpmn:intermediateThrowEvent id="BalanceUnknown" name="Balance uncertain">
+      <bpmn:documentation>Pass account-status uncertainty as the assisted-service reason.</bpmn:documentation>
+      <bpmn:incoming>F40</bpmn:incoming><bpmn:linkEventDefinition id="LinkDef_BalanceUnknown" name="Balance uncertain"/>
+    </bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="BalanceUnknownCatch" name="Balance uncertain">
+      <bpmn:outgoing>F44</bpmn:outgoing><bpmn:linkEventDefinition id="LinkDef_BalanceUnknownCatch" name="Balance uncertain"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="F40" sourceRef="OverdueStatus" targetRef="BalanceUnknown" name="Unknown"/>
+    <bpmn:sequenceFlow id="F44" sourceRef="BalanceUnknownCatch" targetRef="MergeHelp1"/>
+    <bpmn:exclusiveGateway id="ManagerDelivered" name="Manager task delivered?" gatewayDirection="Diverging">
+      <bpmn:documentation>Confirm the manager received an actionable task via the existing channel. Delivery does not transfer ownership until acceptance is confirmed.</bpmn:documentation>
+      <bpmn:incoming>F34</bpmn:incoming><bpmn:outgoing>F41</bpmn:outgoing><bpmn:outgoing>F42</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:userTask id="RetainManagerCase" name="Retain ownership; log failed attempt">
+      <bpmn:documentation>Retain named representative ownership, record failed delivery attempt against the existing case, and keep the case on the outstanding worklist. Count total attempts; proposed limit is one initial attempt plus two retries, pending Gareth approval. Do not mark referral complete.</bpmn:documentation>
+      <bpmn:incoming>F42</bpmn:incoming><bpmn:outgoing>F43</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="ManagerRetryEnd" name="Escalation raised; case remains owned">
+      <bpmn:documentation>End of the portal/referral workflow only. Case remains on the representative worklist with named owner and due date until accepted or resolved via approved operational procedure.</bpmn:documentation><bpmn:incoming>F52</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="F34" sourceRef="ManagerReferral" targetRef="ManagerDelivered"/>
+    <bpmn:sequenceFlow id="F41" sourceRef="ManagerDelivered" targetRef="ManagerEnd" name="Yes"/>
+    <bpmn:sequenceFlow id="F42" sourceRef="ManagerDelivered" targetRef="RetainManagerCase" name="No"/>
+    <bpmn:sequenceFlow id="F43" sourceRef="RetainManagerCase" targetRef="RetryLimit"/>
+    <bpmn:exclusiveGateway id="WarmEligible" name="Verified draft amount available and review permitted?" gatewayDirection="Diverging"><bpmn:documentation>Yes only if identity verification succeeded, an amount was actually entered and available as an unsubmitted draft, and authorised internal review is permitted. No or unknown: record ordinary abandonment without creating a follow-up case. Do not assume consent to contact; apply existing contact restrictions.</bpmn:documentation><bpmn:incoming>F28</bpmn:incoming><bpmn:outgoing>F45</bpmn:outgoing><bpmn:outgoing>F46</bpmn:outgoing></bpmn:exclusiveGateway><bpmn:sequenceFlow id="F45" sourceRef="WarmEligible" targetRef="AbandonEnd" name="No / unknown"/><bpmn:serviceTask id="WarmDraft" name="Prepare unconfirmed draft for assisted review"><bpmn:documentation>Include verified account reference, available entered amount explicitly labelled unsubmitted/unconfirmed, journey stage, and reason late abandonment. No automatic customer contact or reminders. Apply approved retention and contact rules; if no lawful/approved basis for review, do not create a case.</bpmn:documentation><bpmn:incoming>F46</bpmn:incoming><bpmn:outgoing>F47</bpmn:outgoing></bpmn:serviceTask><bpmn:sequenceFlow id="F46" sourceRef="WarmEligible" targetRef="WarmDraft" name="Yes"/><bpmn:intermediateThrowEvent id="WarmThrow" name="Late abandonment"><bpmn:documentation>Continue at the matching late-abandonment catch link for the existing assisted hand-off.</bpmn:documentation><bpmn:incoming>F47</bpmn:incoming><bpmn:linkEventDefinition id="LinkDef_WarmThrow" name="Late abandonment"/></bpmn:intermediateThrowEvent><bpmn:sequenceFlow id="F47" sourceRef="WarmDraft" targetRef="WarmThrow"/><bpmn:intermediateCatchEvent id="WarmCatch" name="Late abandonment"><bpmn:documentation>Receive permitted unconfirmed draft context; use the existing hand-off and human review.</bpmn:documentation><bpmn:outgoing>F48</bpmn:outgoing><bpmn:linkEventDefinition id="LinkDef_WarmCatch" name="Late abandonment"/></bpmn:intermediateCatchEvent><bpmn:sequenceFlow id="F48" sourceRef="WarmCatch" targetRef="MergeHelp"/><bpmn:exclusiveGateway id="RetryLimit" name="Two retries used? (proposed)" gatewayDirection="Diverging"><bpmn:documentation>Proposed limit: three total attempts (initial attempt plus at most two retries). Count across sessions and do not reset the count. Confirm threshold and retry timing with Gareth.</bpmn:documentation><bpmn:incoming>F43</bpmn:incoming><bpmn:outgoing>F49</bpmn:outgoing><bpmn:outgoing>F51</bpmn:outgoing></bpmn:exclusiveGateway><bpmn:userTask id="RetryDue" name="Schedule next retry due date"><bpmn:documentation>Set a finite follow-up due date under approved operations procedure; representative returns to Send actionable manager task when the due date arrives, checking whether it was already delivered before resending. Do not create duplicate tasks; no automated reminders.</bpmn:documentation><bpmn:incoming>F49</bpmn:incoming><bpmn:outgoing>F50</bpmn:outgoing></bpmn:userTask><bpmn:sequenceFlow id="F49" sourceRef="RetryLimit" targetRef="RetryDue" name="No"/><bpmn:sequenceFlow id="F50" sourceRef="RetryDue" targetRef="ManagerReferral" name="Retry"/><bpmn:userTask id="SeniorEscalate" name="Raise unresolved referral to senior operations"><bpmn:documentation>After retry limit, stop routine manager delivery retries and raise an actionable exception through the existing approved senior operations escalation channel (exact role/channel and SLA to confirm). Include attempts, case ID, requested action and deadline. Retain named representative ownership and an outstanding follow-up until an authorised recipient accepts; record acknowledgement if received. If escalation delivery cannot be confirmed, keep the case open on the controlled worklist and follow the existing urgent exception procedure; never close as resolved.</bpmn:documentation><bpmn:incoming>F51</bpmn:incoming><bpmn:outgoing>F52</bpmn:outgoing></bpmn:userTask><bpmn:sequenceFlow id="F51" sourceRef="RetryLimit" targetRef="SeniorEscalate" name="Yes"/><bpmn:sequenceFlow id="F52" sourceRef="SeniorEscalate" targetRef="ManagerRetryEnd"/><bpmn:textAnnotation id="Annotation_1">
+      <bpmn:text>M1 | Reduced admin effort
+KPI: status-check minutes and
+repeat enquiries per account ↓
+Week 1: manual information searches;
+limited visibility of what is owed.
+Evidence: SN-001, SN-002, SN-087</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Annotation_2">
+      <bpmn:text>M2 | Faster promise capture
+KPI: successful save rate ↑;
+median capture-to-save time ↓
+Week 1: missing promised dates;
+manual re-keying of updates.
+Evidence: SN-007, SN-111</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Annotation_3">
+      <bpmn:text>M3 | Clearer commitments
+KPI: repeat contacts after saved promise ↓
+Week 1: customers forget instructions;
+promises confused with payments.
+Evidence: SN-002, SN-112</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Annotation_4">
+      <bpmn:text>M4 | Faster next action
+KPI: complete hand-offs ↑;
+median routing-to-acceptance time ↓
+Week 1: referrals lack context;
+cases delayed in incorrect queues.
+Evidence: SN-108, SN-003</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Annotation_5">
+      <bpmn:text>M5 | More consistent follow-up
+KPI: owner + due date coverage ↑;
+missed or late follow-up rate ↓
+Week 1: lost ownership between shifts;
+callback dates not enforced.
+Evidence: SN-105, SN-118</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Annotation_6">
+      <bpmn:text>M6 | Clearer reporting
+KPI: abandonment rate ↓; report by
+journey stage and draft-review disposition.
+Week 1: no visibility into failure reasons
+or self-service workload impact.
+Evidence: SN-088, SN-095</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="Annotation_Legal">
+      <bpmn:text>OPEN DEPENDENCY: Daniel to confirm legal routing, owner, criteria and follow-up requirements. No downstream legal process assumed.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_LegalDependency" sourceRef="LegalPending" targetRef="Annotation_Legal" associationDirection="None"/>
+  <bpmn:association id="Association_M1" sourceRef="Summary" targetRef="Annotation_1" associationDirection="None"/><bpmn:association id="Association_M2" sourceRef="Validate" targetRef="Annotation_2" associationDirection="None"/><bpmn:association id="Association_M3" sourceRef="Confirm" targetRef="Annotation_3" associationDirection="None"/><bpmn:association id="Association_M4" sourceRef="Prepare" targetRef="Annotation_4" associationDirection="None"/><bpmn:association id="Association_M5" sourceRef="Assign" targetRef="Annotation_5" associationDirection="None"/><bpmn:association id="Association_M6" sourceRef="LogAbandon" targetRef="Annotation_6" associationDirection="None"/></bpmn:process>
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Pool_1" name="Legacy Trust Bank – Smart-Recovery Phase 1" processRef="Process_SmartRecovery"/>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="DI_Pool_1" bpmnElement="Pool_1" isHorizontal="true">
+        <dc:Bounds x="20" y="35" width="4770" height="1730"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_C" bpmnElement="Lane_C" isHorizontal="true">
+        <dc:Bounds x="50" y="35" width="4740" height="285"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_P" bpmnElement="Lane_P" isHorizontal="true">
+        <dc:Bounds x="50" y="320" width="4740" height="610"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_R" bpmnElement="Lane_R" isHorizontal="true">
+        <dc:Bounds x="50" y="930" width="4740" height="835"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Start" bpmnElement="Start">
+        <dc:Bounds x="117.0" y="212.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="50" y="256.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Identify" bpmnElement="Identify">
+        <dc:Bounds x="221.0" y="192.0" width="158" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Verify" bpmnElement="Verify">
+        <dc:Bounds x="401.0" y="412.0" width="158" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Verified" bpmnElement="Verified" isMarkerVisible="true">
+        <dc:Bounds x="624.0" y="424.0" width="52" height="52"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="565" y="390.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_SafeHelp" bpmnElement="SafeHelp">
+        <dc:Bounds x="571.0" y="612.0" width="158" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_VerificationEnd" bpmnElement="VerificationEnd">
+        <dc:Bounds x="822.0" y="632.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="755" y="676.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Summary" bpmnElement="Summary">
+        <dc:Bounds x="751.0" y="412.0" width="158" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Eligible" bpmnElement="Eligible" isMarkerVisible="true">
+        <dc:Bounds x="1264.0" y="424.0" width="52" height="52"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1090" y="386" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Choose" bpmnElement="Choose">
+        <dc:Bounds x="1391.0" y="192.0" width="158" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Choice" bpmnElement="Choice" isMarkerVisible="true">
+        <dc:Bounds x="1624.0" y="424.0" width="52" height="52"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1450" y="386" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Capture" bpmnElement="Capture">
+        <dc:Bounds x="1751.0" y="192.0" width="158" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Validate" bpmnElement="Validate">
+        <dc:Bounds x="1941.0" y="412.0" width="158" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Saved" bpmnElement="Saved" isMarkerVisible="true">
+        <dc:Bounds x="2174.0" y="424.0" width="52" height="52"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2115" y="390.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Confirm" bpmnElement="Confirm">
+        <dc:Bounds x="2311.0" y="412.0" width="158" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Complete" bpmnElement="Complete">
+        <dc:Bounds x="2562.0" y="432.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2495" y="476.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_PlanQuery" bpmnElement="PlanQuery" isMarkerVisible="true">
+        <dc:Bounds x="1624.0" y="624.0" width="52" height="52"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1450" y="590" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_PlanUnavailable" bpmnElement="PlanUnavailable">
+        <dc:Bounds x="1771.0" y="612.0" width="158" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_MergeHelp1" bpmnElement="MergeHelp1" isMarkerVisible="true">
+        <dc:Bounds x="1624.0" y="799.0" width="52" height="52"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_MergeHelp2" bpmnElement="MergeHelp2" isMarkerVisible="true">
+        <dc:Bounds x="1824.0" y="799.0" width="52" height="52"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_MergeHelp" bpmnElement="MergeHelp" isMarkerVisible="true">
+        <dc:Bounds x="2174.0" y="799.0" width="52" height="52"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Prepare" bpmnElement="Prepare">
+        <dc:Bounds x="2300.0" y="787.0" width="180" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Accept" bpmnElement="Accept">
+        <dc:Bounds x="2483.0" y="1142.0" width="174" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Assign" bpmnElement="Assign">
+        <dc:Bounds x="2689.0" y="1142.0" width="182" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Escalation" bpmnElement="Escalation" isMarkerVisible="true">
+        <dc:Bounds x="2954.0" y="1154.0" width="52" height="52"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2990" y="1218" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_HandoffEnd" bpmnElement="HandoffEnd">
+        <dc:Bounds x="3322.0" y="1162.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3255" y="1206.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_ManagerReferral" bpmnElement="ManagerReferral">
+        <dc:Bounds x="3076.0" y="1337.0" width="188" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_ManagerEnd" bpmnElement="ManagerEnd">
+        <dc:Bounds x="3692" y="1357" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3625.0" y="1401.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_LegalPending" bpmnElement="LegalPending">
+        <dc:Bounds x="3075.0" y="972.0" width="190" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_LegalEnd" bpmnElement="LegalEnd">
+        <dc:Bounds x="3372.0" y="992.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3305" y="1036.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_TimeoutID" bpmnElement="TimeoutID">
+        <dc:Bounds x="285.0" y="177.0" width="30" height="30"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Link_TimeoutID" bpmnElement="Link_TimeoutID">
+        <dc:Bounds x="282.0" y="77.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="215" y="43.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_TimeoutChoose" bpmnElement="TimeoutChoose">
+        <dc:Bounds x="1455.0" y="177.0" width="30" height="30"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Link_TimeoutChoose" bpmnElement="Link_TimeoutChoose">
+        <dc:Bounds x="1452.0" y="77.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1385" y="43.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_TimeoutCapture" bpmnElement="TimeoutCapture">
+        <dc:Bounds x="1815.0" y="177.0" width="30" height="30"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Link_TimeoutCapture" bpmnElement="Link_TimeoutCapture">
+        <dc:Bounds x="1812.0" y="77.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1745" y="43.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_AbandonLink" bpmnElement="AbandonLink">
+        <dc:Bounds x="2792.0" y="632.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2725" y="676.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_LogAbandon" bpmnElement="LogAbandon">
+        <dc:Bounds x="2923.0" y="612.0" width="184" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_AbandonEnd" bpmnElement="AbandonEnd">
+        <dc:Bounds x="3532" y="632" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3465.0" y="676.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_OverdueStatus" bpmnElement="OverdueStatus" isMarkerVisible="true">
+        <dc:Bounds x="994.0" y="424.0" width="52" height="52"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="820" y="386" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_NoOverdue" bpmnElement="NoOverdue">
+        <dc:Bounds x="926.0" y="612.0" width="188" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_NoOverdueEnd" bpmnElement="NoOverdueEnd">
+        <dc:Bounds x="1172.0" y="632.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1105" y="676.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_BalanceUnknown" bpmnElement="BalanceUnknown">
+        <dc:Bounds x="1002.0" y="332.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="935" y="298.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_BalanceUnknownCatch" bpmnElement="BalanceUnknownCatch">
+        <dc:Bounds x="1412.0" y="852.0" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1345" y="896.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_ManagerDelivered" bpmnElement="ManagerDelivered" isMarkerVisible="true">
+        <dc:Bounds x="3394.0" y="1349.0" width="52" height="52"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3335" y="1315.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_RetainManagerCase" bpmnElement="RetainManagerCase">
+        <dc:Bounds x="3545.0" y="1472.0" width="210" height="76"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_ManagerRetryEnd" bpmnElement="ManagerRetryEnd">
+        <dc:Bounds x="4472" y="1492" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4405.0" y="1536.0" width="170" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_F01" bpmnElement="F01">
+        <di:waypoint x="153" y="230"/>
+        <di:waypoint x="221" y="230"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F02" bpmnElement="F02">
+        <di:waypoint x="379" y="230"/>
+        <di:waypoint x="480" y="230"/>
+        <di:waypoint x="480" y="412"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F03" bpmnElement="F03">
+        <di:waypoint x="559" y="450"/>
+        <di:waypoint x="624" y="450"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F04" bpmnElement="F04">
+        <di:waypoint x="650" y="476"/>
+        <di:waypoint x="650" y="612"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="584" y="531" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F05" bpmnElement="F05">
+        <di:waypoint x="729" y="650"/>
+        <di:waypoint x="822" y="650"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F06" bpmnElement="F06">
+        <di:waypoint x="676" y="450"/>
+        <di:waypoint x="751" y="450"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="621" y="424" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F08" bpmnElement="F08">
+        <di:waypoint x="1290" y="424"/>
+        <di:waypoint x="1290" y="230"/>
+        <di:waypoint x="1391" y="230"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1225" y="328" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F09" bpmnElement="F09">
+        <di:waypoint x="1290" y="476"/>
+        <di:waypoint x="1290" y="825"/>
+        <di:waypoint x="1624" y="825"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1348" y="799" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F10" bpmnElement="F10">
+        <di:waypoint x="1549" y="230"/>
+        <di:waypoint x="1650" y="230"/>
+        <di:waypoint x="1650" y="424"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F11" bpmnElement="F11">
+        <di:waypoint x="1676" y="450"/>
+        <di:waypoint x="1730" y="450"/>
+        <di:waypoint x="1730" y="230"/>
+        <di:waypoint x="1751" y="230"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1665" y="334" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F12" bpmnElement="F12">
+        <di:waypoint x="1650" y="476"/>
+        <di:waypoint x="1650" y="624"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1585" y="539" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F13" bpmnElement="F13">
+        <di:waypoint x="1650" y="676"/>
+        <di:waypoint x="1650" y="799"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1448" y="736" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F14" bpmnElement="F14">
+        <di:waypoint x="1676" y="650"/>
+        <di:waypoint x="1771" y="650"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1634" y="625" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F15" bpmnElement="F15">
+        <di:waypoint x="1909" y="230"/>
+        <di:waypoint x="2020" y="230"/>
+        <di:waypoint x="2020" y="412"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F16" bpmnElement="F16">
+        <di:waypoint x="2099" y="450"/>
+        <di:waypoint x="2174" y="450"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F17" bpmnElement="F17">
+        <di:waypoint x="2226" y="450"/>
+        <di:waypoint x="2311" y="450"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2178" y="424" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F18" bpmnElement="F18">
+        <di:waypoint x="2200" y="476"/>
+        <di:waypoint x="2200" y="799"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2230" y="622" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F19" bpmnElement="F19">
+        <di:waypoint x="2469" y="450"/>
+        <di:waypoint x="2562" y="450"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F20" bpmnElement="F20">
+        <di:waypoint x="2226" y="825"/>
+        <di:waypoint x="2300" y="825"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F21" bpmnElement="F21">
+        <di:waypoint x="2480" y="825"/>
+        <di:waypoint x="2570" y="825"/>
+        <di:waypoint x="2570" y="1142"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F22" bpmnElement="F22">
+        <di:waypoint x="2657" y="1180"/>
+        <di:waypoint x="2689" y="1180"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F23" bpmnElement="F23">
+        <di:waypoint x="2871" y="1180"/>
+        <di:waypoint x="2954" y="1180"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F24" bpmnElement="F24">
+        <di:waypoint x="300" y="177"/>
+        <di:waypoint x="300" y="113"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F25" bpmnElement="F25">
+        <di:waypoint x="1470" y="177"/>
+        <di:waypoint x="1470" y="113"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F26" bpmnElement="F26">
+        <di:waypoint x="1830" y="177"/>
+        <di:waypoint x="1830" y="113"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F27" bpmnElement="F27">
+        <di:waypoint x="2828" y="650"/>
+        <di:waypoint x="2923" y="650"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F29" bpmnElement="F29">
+        <di:waypoint x="1676" y="825"/>
+        <di:waypoint x="1824" y="825"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F30" bpmnElement="F30">
+        <di:waypoint x="1850" y="688"/>
+        <di:waypoint x="1850" y="799"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F31" bpmnElement="F31">
+        <di:waypoint x="1876" y="825"/>
+        <di:waypoint x="2174" y="825"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F32" bpmnElement="F32">
+        <di:waypoint x="3006" y="1180"/>
+        <di:waypoint x="3322" y="1180"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3070" y="1154" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F33" bpmnElement="F33">
+        <di:waypoint x="2980" y="1206"/>
+        <di:waypoint x="2980" y="1375"/>
+        <di:waypoint x="3076" y="1375"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3000" y="1311" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F35" bpmnElement="F35">
+        <di:waypoint x="2980" y="1154"/>
+        <di:waypoint x="2980" y="1010"/>
+        <di:waypoint x="3075" y="1010"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2780" y="1071" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F36" bpmnElement="F36">
+        <di:waypoint x="3265" y="1010"/>
+        <di:waypoint x="3372" y="1010"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F07" bpmnElement="F07">
+        <di:waypoint x="909" y="450"/>
+        <di:waypoint x="994" y="450"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F37" bpmnElement="F37">
+        <di:waypoint x="1046" y="450"/>
+        <di:waypoint x="1264" y="450"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1065" y="424" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F38" bpmnElement="F38">
+        <di:waypoint x="1020" y="476"/>
+        <di:waypoint x="1020" y="612"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1005" y="536" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F39" bpmnElement="F39">
+        <di:waypoint x="1114" y="650"/>
+        <di:waypoint x="1172" y="650"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F40" bpmnElement="F40">
+        <di:waypoint x="1020" y="424"/>
+        <di:waypoint x="1020" y="368"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="990" y="362" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F44" bpmnElement="F44">
+        <di:waypoint x="1448" y="870"/>
+        <di:waypoint x="1650" y="870"/>
+        <di:waypoint x="1650" y="851"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F34" bpmnElement="F34">
+        <di:waypoint x="3264" y="1375"/>
+        <di:waypoint x="3394" y="1375"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F42" bpmnElement="F42">
+        <di:waypoint x="3420" y="1401"/>
+        <di:waypoint x="3420" y="1510"/>
+        <di:waypoint x="3545" y="1510"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3350" y="1441" width="180" height="20"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="DI_Annotation_1" bpmnElement="Annotation_1" bioc:stroke="#946B14" bioc:fill="#FFF5D6">
+        <dc:Bounds x="690" y="500" width="305" height="106"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Annotation_2" bpmnElement="Annotation_2" bioc:stroke="#946B14" bioc:fill="#FFF5D6">
+        <dc:Bounds x="1890" y="500" width="290" height="106"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Annotation_3" bpmnElement="Annotation_3" bioc:stroke="#946B14" bioc:fill="#FFF5D6">
+        <dc:Bounds x="2240" y="500" width="315" height="115"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Annotation_4" bpmnElement="Annotation_4" bioc:stroke="#946B14" bioc:fill="#FFF5D6">
+        <dc:Bounds x="2240" y="658" width="315" height="117"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Annotation_5" bpmnElement="Annotation_5" bioc:stroke="#946B14" bioc:fill="#FFF5D6">
+        <dc:Bounds x="2600" y="1240" width="340" height="125"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Annotation_6" bpmnElement="Annotation_6" bioc:stroke="#946B14" bioc:fill="#FFF5D6">
+        <dc:Bounds x="2830" y="465" width="370" height="125"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Annotation_Legal" bpmnElement="Annotation_Legal">
+        <dc:Bounds x="2620" y="755" width="720" height="110"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Association_LegalDependency" bpmnElement="Association_LegalDependency">
+        <di:waypoint x="3170" y="972"/>
+        <di:waypoint x="3170" y="865"/>
+      </bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="DI_WarmEligible" bpmnElement="WarmEligible" isMarkerVisible="true"><dc:Bounds x="3224" y="624" width="52" height="52"/><bpmndi:BPMNLabel><dc:Bounds x="3140" y="680" width="220" height="55"/></bpmndi:BPMNLabel></bpmndi:BPMNShape><bpmndi:BPMNEdge id="DI_F28" bpmnElement="F28"><di:waypoint x="3107" y="650"/><di:waypoint x="3224" y="650"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_F45" bpmnElement="F45"><di:waypoint x="3276" y="650"/><di:waypoint x="3532" y="650"/><bpmndi:BPMNLabel><dc:Bounds x="3330" y="625" width="170" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNShape id="DI_WarmDraft" bpmnElement="WarmDraft"><dc:Bounds x="3400" y="492" width="200" height="86"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="DI_F46" bpmnElement="F46"><di:waypoint x="3250" y="624"/><di:waypoint x="3250" y="535"/><di:waypoint x="3400" y="535"/><bpmndi:BPMNLabel><dc:Bounds x="3270" y="510" width="100" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNShape id="DI_WarmThrow" bpmnElement="WarmThrow"><dc:Bounds x="3712" y="517" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="3630.0" y="557" width="200" height="42"/></bpmndi:BPMNLabel></bpmndi:BPMNShape><bpmndi:BPMNEdge id="DI_F47" bpmnElement="F47"><di:waypoint x="3600" y="535"/><di:waypoint x="3712" y="535"/></bpmndi:BPMNEdge><bpmndi:BPMNShape id="DI_WarmCatch" bpmnElement="WarmCatch"><dc:Bounds x="2182" y="882" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="2010" y="884" width="165" height="32"/></bpmndi:BPMNLabel></bpmndi:BPMNShape><bpmndi:BPMNEdge id="DI_F48" bpmnElement="F48"><di:waypoint x="2200" y="882"/><di:waypoint x="2200" y="851"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_F41" bpmnElement="F41"><di:waypoint x="3446" y="1375"/><di:waypoint x="3692" y="1375"/><bpmndi:BPMNLabel><dc:Bounds x="3500" y="1340" width="130" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNShape id="DI_RetryLimit" bpmnElement="RetryLimit" isMarkerVisible="true"><dc:Bounds x="3894" y="1484" width="52" height="52"/><bpmndi:BPMNLabel><dc:Bounds x="3820.0" y="1439" width="200" height="45"/></bpmndi:BPMNLabel></bpmndi:BPMNShape><bpmndi:BPMNEdge id="DI_F43" bpmnElement="F43"><di:waypoint x="3755" y="1510"/><di:waypoint x="3894" y="1510"/></bpmndi:BPMNEdge><bpmndi:BPMNShape id="DI_RetryDue" bpmnElement="RetryDue"><dc:Bounds x="3520" y="1630" width="220" height="76"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="DI_F49" bpmnElement="F49"><di:waypoint x="3920" y="1536"/><di:waypoint x="3920" y="1668"/><di:waypoint x="3740" y="1668"/><bpmndi:BPMNLabel><dc:Bounds x="3825" y="1570" width="120" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_F50" bpmnElement="F50"><di:waypoint x="3520" y="1668"/><di:waypoint x="3170" y="1668"/><di:waypoint x="3170" y="1413"/><bpmndi:BPMNLabel><dc:Bounds x="3210" y="1642" width="120" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNShape id="DI_SeniorEscalate" bpmnElement="SeniorEscalate"><dc:Bounds x="4080" y="1472" width="220" height="76"/></bpmndi:BPMNShape><bpmndi:BPMNEdge id="DI_F51" bpmnElement="F51"><di:waypoint x="3946" y="1510"/><di:waypoint x="4080" y="1510"/><bpmndi:BPMNLabel><dc:Bounds x="3960" y="1483" width="100" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_F52" bpmnElement="F52"><di:waypoint x="4300" y="1510"/><di:waypoint x="4472" y="1510"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_Association_M1" bpmnElement="Association_M1" bioc:stroke="#946B14"><di:waypoint x="830" y="488"/><di:waypoint x="830" y="500"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_Association_M2" bpmnElement="Association_M2" bioc:stroke="#946B14"><di:waypoint x="2020" y="488"/><di:waypoint x="2020" y="500"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_Association_M3" bpmnElement="Association_M3" bioc:stroke="#946B14"><di:waypoint x="2390" y="488"/><di:waypoint x="2390" y="500"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_Association_M4" bpmnElement="Association_M4" bioc:stroke="#946B14"><di:waypoint x="2390" y="787"/><di:waypoint x="2390" y="775"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_Association_M5" bpmnElement="Association_M5" bioc:stroke="#946B14"><di:waypoint x="2780" y="1218"/><di:waypoint x="2780" y="1240"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_Association_M6" bpmnElement="Association_M6" bioc:stroke="#946B14"><di:waypoint x="3015" y="612"/><di:waypoint x="3015" y="590"/></bpmndi:BPMNEdge></bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
