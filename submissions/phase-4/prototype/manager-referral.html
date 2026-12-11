@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manager referral – Legacy Trust Bank</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-screen="S12" data-page="manager-referral" data-area="staff">
+<!--
+Screen: S12 Manager referral and failed delivery
+Filename or state: manager-referral.html – delivered, not yet accepted
+User story IDs: US-13
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-19
+BPMN step or related decision: Send actionable manager task → Manager task delivered? (Yes) → Manager task delivered; acceptance pending
+Key data shown: Case reference, reason, current owner, required action, follow-up deadline, referral status “delivered – not yet accepted”.
+Business rule: A delivered referral is not an accepted ownership transfer. The existing owner is retained until the manager explicitly accepts.
+Next step: The manager explicitly accepts.
+Branch outcome: Delivered → pending acceptance; owner unchanged. “Send referral” (owner only, no referral yet) → delivered or failed, with the attempt recorded on the same case.
+Approval status: Core Phase 1 capability. Manager recipient, channel and SLA to be confirmed (CDLT-27 / T-01). The model ends at “acceptance pending”; the acceptance step is a prototype extension.
+-->
+<!--
+Screen: S12 Manager referral and failed delivery
+Filename or state: manager-referral.html – accepted, ownership transferred
+User story IDs: US-13
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-19
+BPMN step or related decision: Manager task delivered; acceptance pending → (acceptance not modelled)
+Key data shown: Owner changed to the accepting manager; audit entry.
+Business rule: Ownership transfers only after explicit acceptance by the manager (paused while a compliance hold is active).
+Next step: The case continues with the new owner.
+Branch outcome: Accepted → owner changed.
+Approval status: Core Phase 1 capability. Acceptance behaviour is a prototype extension beyond the model.
+-->
+<!--
+Screen: S12 Manager referral and failed delivery
+Filename or state: manager-referral.html – failed delivery
+User story IDs: US-14
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-20
+BPMN step or related decision: Manager task delivered? (No) → Retain ownership; log failed attempt → Two retries used? (proposed)
+Key data shown: Failed attempt in the attempt history on the original case; existing owner retained; outstanding status; follow-up requirement.
+Business rule: A failed referral never disappears or becomes resolved. The existing owner is retained.
+Next step: Mark a manual retry as due.
+Branch outcome: Failed → retry due or, when the limit is reached, unresolved.
+Approval status: Core Phase 1 capability. Retry count, timing and SLA are not agreed (CDLT-27 / T-01).
+-->
+<!--
+Screen: S12 Manager referral and failed delivery
+Filename or state: manager-referral.html – manual retry
+User story IDs: US-14
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-20
+BPMN step or related decision: Two retries used? (No) → Schedule next retry due date → Send actionable manager task
+Key data shown: Retry control with a prior-delivery check; attempt history.
+Business rule: A prior-delivery check precedes every manual resend. The attempt limit is illustrative setting awaiting approval (three total attempts).
+Next step: Perform the manual retry.
+Branch outcome: Delivered → pending acceptance. Failed → failed or unresolved.
+Approval status: Core Phase 1 capability. Decision-gated (CDLT-27 / T-01).
+-->
+<!--
+Screen: S12 Manager referral and failed delivery
+Filename or state: manager-referral.html – retry limit reached, unresolved senior escalation
+User story IDs: US-14
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-20
+BPMN step or related decision: Two retries used? (Yes) → Raise unresolved referral to senior operations → Escalation raised; case remains owned
+Key data shown: “Unresolved — senior escalation recipient, channel and SLA not agreed.” Existing owner, attempt history, outstanding status.
+Business rule: The case is never routed to an invented senior manager and no delivery to one is simulated or marked resolved. It keeps its owner and follow-up requirement.
+Next step: No further routine retries; the case stays on the worklist.
+Branch outcome: Limit reached → unresolved (not resolved).
+Approval status: Unresolved – recipient, channel and SLA not agreed (CDLT-27 / T-01).
+-->
+<main id="main" class="">
+  <div id="view">
+
+  </div>
+  <noscript><p>This portal needs JavaScript to run.</p></noscript>
+</main>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

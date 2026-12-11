@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirm who you are – Legacy Trust Bank</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-screen="S02" data-page="verification" data-area="customer">
+<!--
+Screen: S02 Identity verification
+Filename or state: verification.html
+User story IDs: US-01
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-7
+BPMN step or related decision: Enter verification details → Verify identity → Identity verified?
+Key data shown: Account reference, family name and security word (compared, then discarded – never stored or logged).
+Business rule: All fields are required. Protected customer pages cannot be reached by URL without a verified session. No account information is available before verification. A verified session persists across completed transactions and ends only on explicit “Log out” or inactivity expiry (US-16); an already-verified customer reaching this page is sent to the account summary.
+Next step: Verify, then open the account summary.
+Branch outcome: Verified → S03. Failed or unavailable verification → S08. Expired session → S14.
+Approval status: Core Phase 1 capability. Verification method and rules to be confirmed (CDLT-27 / T-01, CDLT-28 / T-02).
+-->
+<main id="main" class="narrow">
+  <div id="view">
+
+  </div>
+  <noscript><p>This portal needs JavaScript to run.</p></noscript>
+</main>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

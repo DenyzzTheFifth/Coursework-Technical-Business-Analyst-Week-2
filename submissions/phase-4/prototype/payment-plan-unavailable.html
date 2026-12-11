@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment plans – Legacy Trust Bank</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-screen="S10" data-page="payment-plan-unavailable" data-area="customer">
+<!--
+Screen: S10 Payment plans unavailable and automatic assisted hand-off
+Filename or state: payment-plan-unavailable.html
+User story IDs: US-09, US-10
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-15, https://sigmalabs-27.atlassian.net/browse/CDLT-16
+BPMN step or related decision: Payment-plan query? (Yes) → Explain no self-service payment plan → Prepare hand-off: context and reason [M4]
+Key data shown: “Payment plans aren’t available online”, the statement that the enquiry has started an assisted review, the case reference, the reason “payment-plan enquiry”, the actual request status (“delivered – not yet accepted”, “accepted by a representative”, or “delivery not confirmed – outstanding”) and next steps with no response time.
+Business rule: P01 (approved by Priya on 11 December 2026, 09:54): selecting the payment-plan enquiry is the customer’s request for assistance. The portal explains that plans are unavailable online and automatically passes the permitted context to the existing representative queue, once per session, reusing a relevant open case and keeping its owner and follow-up. A failed or unconfirmed delivery is shown as outstanding and never claimed as received. There is no plan selection, instalment schedule, calculator, payment or specialist routing. Production routing and operational decisions remain gated under T-01 and T-02.
+Next step: “Return to my account”, “Go back”, and “Try sending again” if delivery was not confirmed. No second assistance request is needed.
+Branch outcome: Delivered → pending acceptance; accepted case reused → “already with a representative”. Delivery failed or unconfirmed → outstanding, retry available on the same case. Repeat visit, refresh or return to the account in the same session → this page or S03 with no new case. Settled account or blocked account → redirected (S09 or S03).
+Approval status: Exclusion of self-service plans confirmed in scope; automatic hand-off approved as P01; assisted route only.
+-->
+<main id="main" class="narrow">
+  <div id="view">
+    <h1 id="page-title">Payment plans</h1>
+    <div class="msg msg-info" role="status"><span class="ico" aria-hidden="true">ℹ</span><div><strong>Payment plans aren’t available online</strong><p>Your enquiry is being passed to a representative.</p></div></div>
+    <div class="btn-row"><a class="btn btn-secondary" href="choose-action.html">Go back</a></div>
+  </div>
+  <noscript><p>This portal needs JavaScript to run.</p></noscript>
+</main>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What would you like to do? – Legacy Trust Bank</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-screen="S04" data-page="choose-action" data-area="customer">
+<!--
+Screen: S04 Eligibility and choose next action
+Filename or state: choose-action.html – eligible
+User story IDs: US-04, US-05, US-09
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-10, https://sigmalabs-27.atlassian.net/browse/CDLT-11, https://sigmalabs-27.atlassian.net/browse/CDLT-15
+BPMN step or related decision: Pilot eligible? (Yes) → Choose promise, plan query or help → Promise to pay?
+Key data shown: Three options: make a promise to pay, ask about payment plans, request help (with a reason choice).
+Business rule: Only eligible customers with a confirmed overdue balance can make a promise. Eligibility is set per account in the data file; it is not a production criterion.
+Next step: The chosen option opens promise capture, plan information or assisted support.
+Branch outcome: Promise → S05. Payment plans → S10. Help (general, hardship, dispute) → S07.
+Approval status: Core Phase 1 capability. Eligibility rules to be confirmed (CDLT-27 / T-01).
+-->
+<!--
+Screen: S04 Eligibility and choose next action
+Filename or state: choose-action.html – ineligible or unknown eligibility (direct or repeat visit)
+User story IDs: US-04, US-09, US-10
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-10, https://sigmalabs-27.atlassian.net/browse/CDLT-15, https://sigmalabs-27.atlassian.net/browse/CDLT-16
+BPMN step or related decision: Pilot eligible? (No – assisted service) → Prepare hand-off: context and reason [M4]
+Key data shown: No content: the customer is redirected. The first evaluation in a session starts the automatic hand-off (S07); otherwise the restricted account summary (S03) is shown.
+Business rule: Ineligible or unknown-eligibility customers cannot reach promise capture (direct URL access is also blocked). The model has no separate “unknown” branch; unknown is treated as not eligible and recorded as its own reason. No customer request is needed to start the hand-off, and a repeat visit never creates another case.
+Next step: None required: automatic route to S07, or redirect to S03.
+Branch outcome: Not eligible → S07 (reason: ineligible) the first time, otherwise S03. Unknown → S07 (reason: unknown eligibility) the first time, otherwise S03.
+Approval status: Core Phase 1 capability. Eligibility rules to be confirmed (CDLT-27 / T-01).
+-->
+<main id="main" class="narrow">
+  <div id="view">
+
+  </div>
+  <noscript><p>This portal needs JavaScript to run.</p></noscript>
+</main>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

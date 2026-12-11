@@ -43,7 +43,7 @@ BPMN V4 annotated: M1–M6. Evidence: SN-001, SN-002, SN-087, SN-007, SN-111, SN
 h2. Scope boundary
 
 Phase 1 O-02 promise-to-pay pilot only; source: smart_recovery_to_be_v4_annotated.bpmn. No full synchronisation, online payment, self-service payment plans, automated reminders or automated specialist routing. Backlog for refinement; unresolved business rules must be approved before implementation.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,,,,432000,432000,,,,,,,,,,,,,,,,,,,,,{},,0|i0000l:,,,,,,To Do,09/Dec/26 6:04 PM
-T-01 – Confirm pilot business rules and operational safeguards,CDLT-27,10026,Task,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:12 PM,10/Dec/26 11:30 AM,,,,0,control-overhead,dependency,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,start-now,,,"h2. Purpose
+T-01 – Confirm pilot business rules and operational safeguards,CDLT-27,10026,Task,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:12 PM,11/Dec/26 9:54 AM,,,,0,control-overhead,dependency,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,start-now,,,"h2. Purpose
 
 Resolve policy and operating-model decisions before implementing the affected O-02 Phase 1 stories. Do not assume thresholds or approve scope changes.
 
@@ -58,7 +58,7 @@ Source: annotated V4 BPMN; Phase 1 scope and adoption risks. Proposed coordinati
 
 h2. Prioritisation and readiness — Priya review 10 December
 
-MoSCoW: must-have. Readiness: start-now. Start decision workshops now; completion waits for Gareth/Daniel and relevant owners. Track approvals by rule to avoid unnecessary gates.      
+MoSCoW: must-have. Readiness: start-now. Start decision workshops now; completion waits for Gareth/Daniel and relevant owners. Track approvals by rule to avoid unnecessary gates.              
 Original estimate: 20 person-hours (provisional planning estimate; delivery team to validate, excludes elapsed approval wait).
 
 h2. Daniel review — 10 December
@@ -67,10 +67,10 @@ Value classification: control-overhead. Labour estimate 20h × £75/h = £1500 i
 
 h2. Decision register — revised following Gareth's review, 10 December
 
-All entries OPEN. Dates below are proposed progress checkpoints, NOT sign-off deadlines or promised delivery dates. Deniz coordinates the log; Priya Nair is proposed accountable for resolving ownership and escalation. Record decision, named approver, evidence, actual decision date, schedule impact, next checkpoint and affected tickets. If unresolved, review with Priya and replan; no assumed approval. Gareth will provide operational input after checking actual queue capacity, not sign off retry limits, one-business-day acceptance or senior exception SLA by 11 Dec. Live work remains blocked where required; mock work may continue.
+D01–D07 OPEN; product decision P01 approved on 11 December at 09:54 (see latest review below). Dates below are proposed progress checkpoints, NOT sign-off deadlines or promised delivery dates. Deniz coordinates the log; Priya Nair is proposed accountable for resolving ownership and escalation. Record decision, named approver, evidence, actual decision date, schedule impact, next checkpoint and affected tickets. If unresolved, review with Priya and replan; no assumed approval. Gareth will provide operational input after checking actual queue capacity, not sign off retry limits, one-business-day acceptance or senior exception SLA by 11 Dec. Live work remains blocked where required; mock work may continue.
 
-* D01 | Gareth Evans (operations input) + Daniel Okoye (compliance input); approvals to confirm | 11 Dec progress check | eligibility, hardship/dispute exclusions, verification and promise amount/date rules | CDLT-7/10/12.
-* D02 | Daniel Okoye, with Gareth operational input | 11 Dec progress check | legal flagging, precedence, named owner, pending SLA, authorised recipient and clearance | CDLT-21.
+* D01 | Gareth Evans (operations input) + Daniel Okoye (compliance input); approvals to confirm | 11 Dec progress check | eligibility, hardship/dispute exclusions, verification, promise amount/date rules, inline correction cap/reset policy and supersession policy | CDLT-7/10/12/13.
+* D02 | Daniel Okoye, with Gareth operational input | 11 Dec progress check | legal flagging, precedence, named owner, pending SLA, authorised recipient, clearance and held-case transfer permissions | CDLT-18/21.
 * D03 | Gareth Evans (operational proposal), Priya Nair (escalation/accountability proposed) | 11 Dec progress check; decision after queue-capacity review, date TBD | ownership, hand-off failure, manager channel, proposed two retries, timing, escalation role/channel and SLA. Senior operations recipient UNKNOWN; identify authorised named role and fallback, not assumed | CDLT-16/17/18/19/20.
 * D04 | Daniel Okoye + Gareth Evans | 11 Dec progress check | inactivity, contact restrictions, draft retention/access; defer optional draft review absent approval | CDLT-22/23.
 * D05 | Priya Nair proposed interim accountable decision owner until technical owner accepts; Tracy Field is a possible contact only (SN-005); Priya must explicitly confirm her actual role, authority and suitability, or nominate an alternative technical owner. Gareth cannot validate Tracy's role or authority; Daniel Okoye for access/retention review | 11 Dec confirm owner/authority checkpoint; 14 Dec technical discovery progress check, decision date TBD | authoritative read/write sources, sandbox connectivity, reconciliation, queue access, RBAC, audit retention. No live integration until named technical owner explicitly accepts and approves feasibility | CDLT-28/7/8/13/16/17.
@@ -83,8 +83,31 @@ High likelihood / high impact (proposed); technical feasibility and source owner
 
 h2. Phase 4 prototype permission — Gareth confirmation, 10 December 11:28 UK
 
-Gareth confirms the amendments address his concerns and authorises Phase 4 prototyping on synthetic data only. Show senior escalation as a clearly labelled “Unresolved” state; no confirmed recipient, retry limit, one-day acceptance or SLA. Any illustrative threshold must be visibly marked proposed/not agreed. Keep named representative ownership until authorised acceptance. This is not production sign-off and D01–D07 remain open. Priya's payment-plan exclusion and US-21 optional mock-data-only boundary remain unchanged.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,72000,72000,,0%,72000,72000,,,,,,,,,,,CDLT-7,CDLT-10,CDLT-12,CDLT-21,CDLT-20,CDLT-22,CDLT-23,CDLT-19,CDLT-30,,{},,0|i0000p:,,,10002,CDLT-3,E01 – Secure access and eligibility,To Do,09/Dec/26 6:13 PM
-"T-02 – Agree minimum data integration, audit trail and KPI instrumentation",CDLT-28,10027,Task,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:13 PM,10/Dec/26 11:30 AM,,,,0,dependency,integration-risk,measurement-enabler,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,start-now,,"h2. Purpose
+Gareth confirms the amendments address his concerns and authorises Phase 4 prototyping on synthetic data only. Show senior escalation as a clearly labelled “Unresolved” state; no confirmed recipient, retry limit, one-day acceptance or SLA. Any illustrative threshold must be visibly marked proposed/not agreed. Keep named representative ownership until authorised acceptance. This is not production sign-off and D01–D07 remain open. Priya's payment-plan exclusion and US-21 optional mock-data-only boundary remain unchanged.
+
+h2. Priya prototype review — 10 December 18:46
+
+Priya's 10 Dec 18:46 review: conditional product/scope approval based on summary only (prototype not yet seen), subject to aligning CDLT-9/10 automatic assisted hand-off with the backlog and BPMN unless Gareth or Daniel agrees otherwise. No dead ends; explicit customer-facing next steps. US-17, enhanced US-20 and US-21 deferred; telephone-initiated case recording and payment plan selection remain later considerations. No production approval. Verify local Phase 2 BPMN against approved V4 and retain evidence. D01 includes hand-off trigger, validation routing and multiple-active-promise policy; D02 includes permitted held-case transfers. Prior decisions and approvals remain open.
+
+h2. Gareth prototype review — 11 December 09:35
+
+Gareth's 11 Dec 09:35 operational review was summary/backlog-based; he has not seen the clickable prototype. Auto-routing and failed referral pathways accepted in principle subject to context, next steps without promised timeframe, and monitored worklist visibility. Log the following OPEN decisions: D01 (CDLT-12/13) — inline correction supported for blank/malformed input with bounded attempts; cap/reset policy and actual business rules unapproved; business-rule failure must route to representative. Gareth recommends new confirmed promise supersedes prior active promise while preserving previous record; Daniel to confirm, no prototype assumption. D02 (CDLT-18/21) — held-case transfer only with hold intact, authorised recipient acceptance and existing owner retained until then; Daniel to confirm permission. D03/D07 (CDLT-16/20/30) — outstanding failed hand-offs/referrals must appear on monitored worklist; confirm responsible role, coverage and pilot queue capacity; senior escalation unresolved and all retry/acceptance/SLA thresholds remain unapproved. Product scope decision P01 (CDLT-15) — Gareth recommended automatic assisted hand-off once customer selects payment-plan enquiry; Priya subsequently approved on 11 December at 09:54; no self-service plan selection. Proceed to Daniel for review; no unconditional operational or production sign-off. Existing approved scope, estimates and deferred stories unchanged.
+
+h2. Daniel prototype review — 11 December 09:48
+
+Daniel's 11 Dec 09:48 review supports D01/D02 direction subject to conditions for the briefing, NOT formal approval. Keep D01–D07 OPEN.
+
+* D01 (CDLT-12/13): bounded inline correction with stated cap, failed-attempt audit and no silent business-rule retries/corrections; supersession supported in principle only with immutable prior record, linked old/new audit references, actor/time, confirmed atomic save, no supersession under compliance hold or uncertain write. Exact rules/cap/reset and production policy still require T-01 approval.
+* D02 (CDLT-18/21): held transfers supported in principle only with authorised explicit acceptance, retained prior owner until acceptance, unchanged hold/original flag/review obligations and no clearance via transfer. Written proposed flagging criteria, precedence, named interim owner and maximum pending threshold in CDLT-21 require formal approval.
+* D03/D07 (CDLT-20/30): authorised named compliance and senior escalation recipients/channels, duty/monitoring ownership, fallback, approved thresholds and capacity are explicit go-live gates; unresolved means no live launch.
+* D06 (CDLT-24/25/28): latest active promise only for M2 commitment counts and promise values; retain raw attempt audit and separate realised cash. Baselines/targets, adoption/drift-back, missed follow-up and pause measures remain open; all essential measures must be agreed before pilot. Synthetic data is not value evidence. Carry effort reconciliation and ROI sensitivities into executive briefing.
+* At the time of Daniel's review P01 was open; Priya subsequently approved on 11 December at 09:54.  
+Record review positions separately from formal decision approval; no stakeholder walkthrough or unconditional production sign-off claimed.
+
+h2. Priya final product decision — 11 December 09:54
+
+P01 — CLOSED / APPROVED (product scope only), Priya Nair, 11 December 2026 09:54. Align US-09/CDLT-15, US-10/CDLT-16, the V4 BPMN and prototype: selecting a payment-plan enquiry initiates assisted hand-off automatically, reason “payment-plan enquiry”, with clear online unavailability and representative next steps, no second request. No instalment logic or payment-plan selection. Priya authorises proceeding to executive briefing following incorporation of Gareth and Daniel's feedback. This is not production or unconditional interactive prototype sign-off. D01–D07 remain OPEN; all operational thresholds, compliance rules, integration, training, escalation recipients and measurement approvals remain go-live gates. Prototype amendment/test evidence still to be recorded. No estimate or priority change.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,72000,72000,,0%,72000,72000,,,,,,,,,,,CDLT-7,CDLT-10,CDLT-12,CDLT-21,CDLT-20,CDLT-22,CDLT-23,CDLT-19,CDLT-30,,{},,0|i0000p:,,,10002,CDLT-3,E01 – Secure access and eligibility,To Do,09/Dec/26 6:13 PM
+"T-02 – Agree minimum data integration, audit trail and KPI instrumentation",CDLT-28,10027,Task,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:13 PM,11/Dec/26 9:52 AM,,,,0,dependency,integration-risk,measurement-enabler,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,start-now,,"h2. Purpose
 
 Establish the minimum data and audit foundations before richer journey functionality. No full synchronisation.
 
@@ -99,7 +122,7 @@ Source: annotated V4 BPMN M1–M6, O-02 ROI assumptions and pilot scope. Audit i
 
 h2. Prioritisation and readiness — Priya review 10 December
 
-MoSCoW: must-have. Readiness: start-now. Start source inventory, draft audit schema, test fixtures and KPI definitions now. Live integration, retention and authoritative sources wait for owner approval.        
+MoSCoW: must-have. Readiness: start-now. Start source inventory, draft audit schema, test fixtures and KPI definitions now. Live integration, retention and authoritative sources wait for owner approval.            
 Original estimate: 56 person-hours (provisional planning estimate; delivery team to validate, excludes elapsed approval wait).
 
 h2. Daniel review — 10 December
@@ -116,13 +139,31 @@ Shared event contract and test evidence for each relevant story; RBAC acceptance
 
 h2. Gareth review — primary delivery risk R01
 
-Live legacy integration is the principal delivery risk, not a footnote. D05: Priya Nair proposed interim accountable decision owner until named technical owner accepts; Tracy Field is a possible contact only, not a verified technical owner; Priya must confirm her actual role, authority and suitability or nominate an alternative (Gareth cannot confirm these), Daniel Okoye reviews access/retention. 11 Dec owner/authority checkpoint; 14 Dec technical discovery progress check, actual approval date TBD. Do not assume access or sign-off.  
+Live legacy integration is the principal delivery risk, not a footnote. D05: Priya Nair proposed interim accountable decision owner until named technical owner accepts; Tracy Field is a possible contact only, not a verified technical owner; Priya must confirm her actual role, authority and suitability or nominate an alternative (Gareth cannot confirm these), Daniel Okoye reviews access/retention. 11 Dec owner/authority checkpoint; 14 Dec technical discovery progress check, actual approval date TBD. Do not assume access or sign-off.      
 Provisional estimate increased 28h → 56h; planning range 40–80h pending discovery. Breakdown: 12h source/owner and interface discovery, 16h authorised sandbox connectivity/read/write feasibility spike (synthetic records, no live writes), 12h data contract, permission and reconciliation design, 16h audit/KPI contract and failure-path test evidence. Excludes approval wait, major legacy remediation and US-07 production implementation. If no supported read/write integration, reliable reconciliation, access control or test environment, stop live delivery, retain assisted-service fallback and escalate to Priya and Daniel to re-estimate and revisit scope/ROI. Prototype may continue using synthetic records only.
 
 h2. Revised backlog cost reconciliation — after Gareth review
 
-504h total including 4h optional mock concept; 472h must-have. At £50/£75/£100 per hour: total labour £25200/£37800/£50400; must-have £23600/£35400/£47200. Phase 1 scope 500h excluding 4h mock-only concept. Training estimate includes a 40h placeholder (eight reps × two hours illustrative only; duration potentially insufficient for legal holds and failed delivery). Re-estimate once the real cohort, lead and capacity are agreed; the aggregate 504h/472h estimates are therefore provisional. Blended rate is a planning proxy, finance to validate delivery vs rep costs (FA-01 £22/h). Base labour within £85k build envelope: 500h × £75 = £37500; remaining £47500 unallocated allowance, not validated costs/savings. Existing £85k build and £8.5k running assumptions retained pending D05 feasibility and quote; prior base ROI 143.85% is conditional, not revalidated. Holding residual, running costs and £228k gross benefit constant, labour-rate sensitivity: £50/h: first-year cost £81000, gross ROI 181.48%; £75/h: first-year cost £93500, gross ROI 143.85%; £100/h: first-year cost £106000, gross ROI 115.09%. Schedule risk: each lost equivalent benefit month reduces base gross collections by £30,400 (8m × 38% × 40% × 2.5%); if one or two months of benefits move beyond year one, gross ROI at £93,500 cost becomes 111.34% or 78.82%. Illustrative sensitivity, not a revised delivery forecast. No net-profit or 15% revenue-loss claim.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,201600,201600,,0%,201600,201600,,,,,,,,,,,CDLT-7,CDLT-8,CDLT-16,CDLT-13,CDLT-22,CDLT-24,CDLT-25,CDLT-26,CDLT-29,CDLT-30,{},,0|i0000r:,,,10005,CDLT-6,E04 – Operational visibility and measurement,To Do,09/Dec/26 6:13 PM
-US-01 – Verify my identity securely,CDLT-7,10006,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:08 PM,10/Dec/26 11:04 AM,,,,0,control-overhead,decision-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
+504h total including 4h optional mock concept; 472h must-have. At £50/£75/£100 per hour: total labour £25200/£37800/£50400; must-have £23600/£35400/£47200. Phase 1 scope 500h excluding 4h mock-only concept. Training estimate includes a 40h placeholder (eight reps × two hours illustrative only; duration potentially insufficient for legal holds and failed delivery). Re-estimate once the real cohort, lead and capacity are agreed; the aggregate 504h/472h estimates are therefore provisional. Blended rate is a planning proxy, finance to validate delivery vs rep costs (FA-01 £22/h). Base labour within £85k build envelope: 500h × £75 = £37500; remaining £47500 unallocated allowance, not validated costs/savings. Existing £85k build and £8.5k running assumptions retained pending D05 feasibility and quote; prior base ROI 143.85% is conditional, not revalidated. Holding residual, running costs and £228k gross benefit constant, labour-rate sensitivity: £50/h: first-year cost £81000, gross ROI 181.48%; £75/h: first-year cost £93500, gross ROI 143.85%; £100/h: first-year cost £106000, gross ROI 115.09%. Schedule risk: each lost equivalent benefit month reduces base gross collections by £30,400 (8m × 38% × 40% × 2.5%); if one or two months of benefits move beyond year one, gross ROI at £93,500 cost becomes 111.34% or 78.82%. Illustrative sensitivity, not a revised delivery forecast. No net-profit or 15% revenue-loss claim.
+
+h2. Priya prototype review — 10 December 18:46
+
+Current prioritisation baseline following Priya's 10 Dec 18:46 review: 21 must-have work items (18 stories + 3 enabling tasks), 472 provisional person-hours; 3 deferred nice-to-have stories, 32h (US-17 16h, enhanced US-20 12h, US-21 mock concept 4h). Entire retained backlog 504h; 500h previously modelled including optional live items is a historical scenario, not the current mandatory baseline. Current mandatory indicative labour at £50/£75/£100 per hour = £23,600/£35,400/£47,200. Deferred estimates are excluded from mandatory release effort. No change to original £85k build envelope or £8.5k running allowance pending validated feasibility/costs; 40h training remains a placeholder. No revised ROI claimed.
+
+h2. Daniel prototype review — 11 December 09:48
+
+h2. Mandatory effort reconciliation for executive briefing
+
+Daniel's prior approximately 328h mandatory baseline → 372h after Daniel's first review (+44h: +28h net enhanced compliance/audit/measurement effort and +16h from promoting US-19's previously optional base estimate to must-have) → 472h after Gareth (+100h: T-02 integration discovery 28→56h +28h; US-07 reliable write/reconciliation 32→64h +32h; new T-03 training/rollout placeholder +40h). Overall +144h (~43.9% vs 328h). This is planning effort, not elapsed time, and the 40h remains a placeholder. 21 mandatory items (18 stories + 3 tasks), 472h; 3 deferred stories, 32h; retained backlog 504h. Daniel's latest conditions refine existing requirements; no new estimate is validated. Re-size after policy/integration discovery and cohort confirmation.
+
+h2. Current mandatory cost-to-value sensitivity (supersedes earlier 500h optional-live scenario for current release baseline)
+
+At illustrative £50/£75/£100 per hour, 472h mandatory labour = £23,600/£35,400/£47,200. At £75/h, remaining unallocated £85,000 build allowance = £49,600; not confirmed non-labour costs. Maintain £8,500 operating cost assumption; labour is a component of build, not added again. At constant £49,600 residual and £8,500 running, first-year costs £81,700/£93,500/£105,300; conditional gross recovery ROI at constant £228,000 projected gross collections = 179.07%/143.85%/116.52%. Model inputs: £8m monthly gross recovery ×38% addressable ×40% uptake proxy ×2.5% uplift ×7.5 equivalent benefit months. Earlier benefit scenario range -94.37% to 1,027.04% (historical downside/upside, assumptions differ; not labour-rate sensitivity or validated forecast). One/two lost equivalent benefit months: £197,600/£167,200 gross benefit; ROI 111.34%/78.82% at base cost. Link to Phase 1 O-02 ROI model in briefing; 15% revenue-loss claim still unverified, gross collections not profit, no synthetic value evidence.
+
+h2. Measurement and audit contract conditions
+
+Define immutable promise records and supersession link events (old/new references, actor, timestamp, correlation and outcome), hold-blocked writes, validation failed-attempt audit, and held-transfer event evidence. Latest active promise only for M2 commitment counts and promise values; raw attempt diagnostics separate, agreed denominator/window D06. Formal D01/D02/D06 approval, authoritative integration, audit access and retention remain gates.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,201600,201600,,0%,201600,201600,,,,,,,,,,,CDLT-7,CDLT-8,CDLT-16,CDLT-13,CDLT-22,CDLT-24,CDLT-25,CDLT-26,CDLT-29,CDLT-30,{},,0|i0000r:,,,10005,CDLT-6,E04 – Operational visibility and measurement,To Do,09/Dec/26 6:13 PM
+US-01 – Verify my identity securely,CDLT-7,10006,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:08 PM,10/Dec/26 11:04 AM,11/Dec/26 9:26 AM,,,0,control-overhead,decision-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
 
 As a customer, I want to verify my identity securely, so that only authorised users can access my account information.
 
@@ -178,14 +219,14 @@ Value classification: value-driver. Labour estimate 16h × £75/h = £1200 indic
 h2. Audit acceptance criterion
 
 Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains authorised account summary access and source failure/outcome, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,57600,57600,,0%,57600,57600,,,CDLT-28,CDLT-7,,,,,,,CDLT-9,,,,,,,,,,{},,0|i00018:,,,10002,CDLT-3,E01 – Secure access and eligibility,To Do,09/Dec/26 6:08 PM
-US-10 – Receive a complete contextualised case hand-off,CDLT-16,10015,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:09 PM,10/Dec/26 11:05 AM,,,,0,control-overhead,decision-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
+US-10 – Receive a complete contextualised case hand-off,CDLT-16,10015,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:09 PM,11/Dec/26 9:55 AM,,,,0,control-overhead,decision-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
 
 As a recovery representative, I want relevant verified journey context supplied with each hand-off, so that I can understand the issue without asking customers to repeat information unnecessarily.
 
 h2. Acceptance criteria
 
 # Given an assisted route is initiated, when the hand-off is prepared, then it includes authorised account reference, journey history, specific reason and permitted relevant context.
-# Given a failed submission, uncertain balance or ineligibility triggered the route, when the hand-off is prepared, then its reason and known details are included; unknown facts are explicitly marked.
+# Given a failed submission, uncertain balance, ineligibility or payment-plan enquiry triggered the route, when the hand-off is prepared, then its specific reason and known details are included; unknown facts are explicitly marked. Payment-plan enquiries use the explicit reason “payment-plan enquiry” and initiate hand-off automatically after the customer's selection, without a second request.
 # Given a permitted abandoned draft is referred, when the context is packaged, then its unsubmitted status is preserved and the hand-off uses the existing representative queue.
 # Given delivery to the queue fails or cannot be confirmed, when the hand-off is attempted, then it is recorded as outstanding, no successful hand-off is reported, and the approved operational exception procedure is invoked without duplicate case creation. Exact failure-handling mechanism requires approval under CDLT-27/28.
 
@@ -193,11 +234,11 @@ h2. Traceability, dependencies and boundary
 
 Prepare (M4); SN-108, SN-003. Foundation: CDLT-28 minimum integration and event contract. Implement the shared hand-off interface with representative test cases first; US-03, US-04, US-06, US-07, US-09 and US-17 supply journey-specific inputs during integration testing, not prerequisite build blockers. Boundary: packaging and delivery to existing queue, not case acceptance. No automated specialist routing.
 
-Source: smart_recovery_to_be_v4_annotated.bpmn; O-02 Phase 1 pilot.
+Source: submissions/phase-2/to_be_diagram.bpmn (V4); O-02 Phase 1 pilot.
 
 h2. Prioritisation and readiness — Priya review 10 December
 
-MoSCoW: must-have. Readiness: decision-gated. Design shared queue contract and mock hand-off now; live routing waits for approved queue, permission and failure handling.  
+MoSCoW: must-have. Readiness: decision-gated. Design shared queue contract and mock hand-off now; live routing waits for approved queue, permission and failure handling.      
 Original estimate: 24 person-hours (provisional planning estimate; delivery team to validate, excludes elapsed approval wait).
 
 h2. Daniel review — 10 December
@@ -206,7 +247,15 @@ Value classification: control-overhead. Labour estimate 24h × £75/h = £1800 i
 
 h2. Audit acceptance criterion
 
-Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains queue hand-off attempt, reason, correlation ID, outcome, outstanding failure, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,86400,86400,,0%,86400,86400,,,CDLT-28,,,,,,,,CDLT-9,CDLT-17,CDLT-15,CDLT-13,CDLT-23,CDLT-10,CDLT-12,CDLT-29,,,{},,0|i0001b:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,09/Dec/26 6:09 PM
+Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains queue hand-off attempt, reason, correlation ID, outcome, outstanding failure, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.
+
+h2. Gareth prototype review — 11 December 09:35
+
+Gareth accepts auto-routing context in principle, provided the case includes the specific reason, what the verified customer saw and did (permitted journey steps/outcomes only), and explicit unknowns. Customer-facing outcome must explain next steps without promising a response time. Given delivery fails or is uncertain, the outstanding case must be visible on the existing operational worklist with delivery status, context and follow-up requirement, not solely in audit logs; existing owner retained where assigned, otherwise clearly unaccepted/unassigned. D03/D07 must confirm the responsible queue-monitoring role, coverage and capacity before launch. Synthetic worklist visibility is not evidence of live monitoring.
+
+h2. Priya final product decision — 11 December 09:54
+
+P01 — Priya approved 11 December 09:54. For payment-plan enquiries initiated in US-09, automatically prepare and pass the permitted context to the existing representative queue with the explicit reason “payment-plan enquiry” and journey stage/what the customer requested. Reuse a relevant existing open case, preserve ownership and due dates, and audit reason, reference and outcome. Failed or uncertain delivery remains visible and outstanding; do not claim acceptance or promise a timeframe. No payment-plan selection or specialist routing.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,86400,86400,,0%,86400,86400,,,CDLT-28,,,,,,,,CDLT-9,CDLT-17,CDLT-15,CDLT-13,CDLT-23,CDLT-10,CDLT-12,CDLT-29,,,{},,0|i0001b:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,09/Dec/26 6:09 PM
 US-11 – Assess and accept an assisted recovery case,CDLT-17,10016,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,High,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:09 PM,10/Dec/26 11:04 AM,,,,0,control-overhead,dependency-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
 
 As a recovery representative, I want to review and accept incoming cases using human judgement, so that customer circumstances and the appropriate next action are understood.
@@ -241,7 +290,7 @@ h2. Representative access permissions (explicit requirement)
 # Given a representative is authenticated with an approved role and account/case assignment or queue entitlement, when opening an assisted case, then only permitted case fields and actions are accessible; read/write rights are scoped to role and assignment.
 # Given a representative lacks entitlement, when requesting a case or direct endpoint, then access is denied, no protected information is returned, and a minimal denial event is logged.
 # Given an entitlement is removed or ownership transferred, when access is next requested, then permissions are rechecked; no residual access is granted unless independently authorised. Managers/compliance receive only approved role-specific access; no broad historical browsing. Role matrix, permission owner and review process to be approved under D05; use mock roles only in prototype.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,72000,72000,,0%,72000,72000,,,CDLT-16,,,,,,,,CDLT-18,,,,,,,,,,{},,0|i0001d:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,09/Dec/26 6:09 PM
-US-12 – Record case ownership and follow-up deadlines,CDLT-18,10017,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,High,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:09 PM,10/Dec/26 11:05 AM,,,,0,control-overhead,dependency-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
+US-12 – Record case ownership and follow-up deadlines,CDLT-18,10017,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,High,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:09 PM,11/Dec/26 9:52 AM,,,,0,control-overhead,dependency-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
 
 As a recovery representative, I want every accepted case to have a named owner and follow-up due date, so that responsibilities are clear and cases are not overlooked.
 
@@ -259,7 +308,7 @@ Source: smart_recovery_to_be_v4_annotated.bpmn; O-02 Phase 1 pilot.
 
 h2. Prioritisation and readiness — Priya review 10 December
 
-MoSCoW: must-have. Readiness: dependency-gated. Mock owner/due-date fields now; implementation waits for case acceptance and approved transfer procedure.  
+MoSCoW: must-have. Readiness: dependency-gated. Mock owner/due-date fields now; implementation waits for case acceptance and approved transfer procedure.      
 Original estimate: 16 person-hours (provisional planning estimate; delivery team to validate, excludes elapsed approval wait).
 
 h2. Daniel review — 10 December
@@ -268,8 +317,16 @@ Value classification: control-overhead. Labour estimate 16h × £75/h = £1200 i
 
 h2. Audit acceptance criterion
 
-Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains owner and due-date creation/change, transfer acceptance and follow-up completion/outcome, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,57600,57600,,0%,57600,57600,,,CDLT-17,,,,,,,,CDLT-21,CDLT-19,CDLT-25,,,,,,,,{},,0|i0001e:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,09/Dec/26 6:09 PM
-US-15 – Flag cases requiring compliance or legal review,CDLT-21,10020,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:09 PM,10/Dec/26 11:30 AM,,,,0,control-overhead,decision-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
+Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains owner and due-date creation/change, transfer acceptance and follow-up completion/outcome, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.
+
+h2. Gareth prototype review — 11 December 09:35
+
+D02 OPEN: Gareth supports ownership transfers on held cases only if the compliance hold travels unchanged, recipient is authorised and explicitly accepts, and current owner remains responsible until acceptance. Daniel must approve whether transfers are permitted and applicable roles/permissions. Any prototype transfer is illustrative, not policy; no hold clearance, self-service resumption or reset of pending age, reason or due date as a result of transfer. Audit the offer, acceptance and ownership change.
+
+h2. Daniel prototype review — 11 December 09:48
+
+D02 remains OPEN; Daniel accepts the transfer approach in principle, not formal approval. Given a held case is offered for transfer, retain current owner until explicit authorised acceptance. Given an authorised recipient accepts under the approved procedure, transfer ownership only; the hold, original flag reason, flag timestamp, pending age, review deadline and outstanding review obligations remain unchanged. A transfer can never lift a hold, reset the review clock or resume self-service. Reject unauthorised acceptance; log offer, acceptance, actor, timestamp and ownership change. Test before release; permission matrix and formal D02 decision still required.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,57600,57600,,0%,57600,57600,,,CDLT-17,,,,,,,,CDLT-21,CDLT-19,CDLT-25,,,,,,,,{},,0|i0001e:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,09/Dec/26 6:09 PM
+US-15 – Flag cases requiring compliance or legal review,CDLT-21,10020,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:09 PM,11/Dec/26 9:52 AM,,,,0,control-overhead,decision-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
 
 As a recovery representative, I want to flag cases requiring compliance or legal review, so that potentially sensitive decisions are not made through inappropriate self-service or unauthorised escalation.
 
@@ -287,7 +344,7 @@ Source: smart_recovery_to_be_v4_annotated.bpmn; O-02 Phase 1 pilot.
 
 h2. Prioritisation and readiness — Priya review 10 December
 
-MoSCoW: must-have. Readiness: decision-gated. Draft pending-review flag and test scenarios now; live handling waits for Daniel's compliance/legal criteria, routing and ownership decision.      
+MoSCoW: must-have. Readiness: decision-gated. Draft pending-review flag and test scenarios now; live handling waits for Daniel's compliance/legal criteria, routing and ownership decision.          
 Original estimate: 16 person-hours (provisional planning estimate; delivery team to validate, excludes elapsed approval wait).
 
 h2. Daniel review — 10 December
@@ -300,9 +357,9 @@ Given the action occurs, when the approved audit record is inspected by an autho
 
 h2. Proposed compliance flag and precedence — Daniel to approve (D02)
 
-Flag for human review where legal hold/watch, disputed liability or identity/fraud concern, regulatory forbearance/complaint or conflicting risk/legal indicators suggest compliance input. Hardship/vulnerability alone triggers assisted review and is not automatically a legal case. If compliance and manager routes both apply, proposed precedence: compliance hold first; urgent safety/vulnerability support follows approved procedure in parallel; manager involvement must not bypass hold. No automated legal determination. Named interim owner = accepting recovery representative until authorised recipient explicitly accepts; show pending since, age, owner, reason, review due and status on existing worklist. Proposed maximum pending before mandatory escalation: one business day (urgent cases immediately via approved channel), not a deadline to resolve or auto-release. Escalate manually to approved compliance duty owner/manager if due or unacknowledged; maintain hold and named owner until explicit authorised disposition, never auto-close. Exact recipient, criteria and SLA pending approval.    
-4. Given a flagged case, when placed pending, then named interim owner, flag timestamp, reason, review deadline and visible elapsed time are recorded.    
-5. Given the approved pending deadline is exceeded, when reviewed on the worklist, then it is visibly overdue and manually escalated via approved route while remaining owned and held.    
+Flag for human review where legal hold/watch, disputed liability or identity/fraud concern, regulatory forbearance/complaint or conflicting risk/legal indicators suggest compliance input. Hardship/vulnerability alone triggers assisted review and is not automatically a legal case. If compliance and manager routes both apply, proposed precedence: compliance hold first; urgent safety/vulnerability support follows approved procedure in parallel; manager involvement must not bypass hold. No automated legal determination. Named interim owner = accepting recovery representative until authorised recipient explicitly accepts; show pending since, age, owner, reason, review due and status on existing worklist. Proposed maximum pending before mandatory escalation: one business day (urgent cases immediately via approved channel), not a deadline to resolve or auto-release. Escalate manually to approved compliance duty owner/manager if due or unacknowledged; maintain hold and named owner until explicit authorised disposition, never auto-close. Exact recipient, criteria and SLA pending approval.        
+4. Given a flagged case, when placed pending, then named interim owner, flag timestamp, reason, review deadline and visible elapsed time are recorded.        
+5. Given the approved pending deadline is exceeded, when reviewed on the worklist, then it is visibly overdue and manually escalated via approved route while remaining owned and held.        
 6. Given both manager and compliance flags apply, when assessed, then the approved precedence is applied and audited; no self-service is resumed without authorised clearance.
 
 h2. Gareth review
@@ -311,8 +368,24 @@ One-business-day pending escalation threshold is a proposal only; Daniel to appr
 
 h2. Prototype boundary — 10 December confirmation
 
-Use synthetic data only. Display pending/hold, retained owner and review deadline status; any one-business-day threshold or SLA shown must be clearly labelled proposed/not agreed. No real routing, approved recipient or live legal determination implied.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,57600,57600,,0%,57600,57600,,,CDLT-27,CDLT-18,,,,,,,CDLT-30,,,,,,,,,,{},,0|i0001e:i,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,09/Dec/26 6:09 PM
-US-03 – Determine whether collections action is required,CDLT-9,10008,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,High,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:08 PM,10/Dec/26 11:04 AM,,,,0,control-overhead,dependency-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
+Use synthetic data only. Display pending/hold, retained owner and review deadline status; any one-business-day threshold or SLA shown must be clearly labelled proposed/not agreed. No real routing, approved recipient or live legal determination implied.
+
+h2. Gareth prototype review — 11 December 09:35
+
+D02 OPEN: Gareth recommends held-case transfers only where the hold, flag reason, original pending timestamp and review obligation remain intact, an authorised recipient explicitly accepts, and the current owner remains responsible until then (CDLT-18). Daniel must confirm whether transfers are permissible and authorised roles; no self-service or clearance through transfer. Prototype behaviour is illustrative pending approval.
+
+h2. Daniel prototype review — 11 December 09:48
+
+h2. Written control proposal for Daniel — T-01 / D02 sign-off outstanding
+
+* Flagging criteria (human assessment, proposed): legal hold/watch or relevant legal correspondence; disputed liability; suspected fraud or identity concern; regulatory complaint/forbearance concern requiring compliance review; conflicting risk/legal indicators. Hardship or vulnerability alone routes to assisted assessment, not automatically to legal hold.
+* Precedence (proposed): compliance hold first over ordinary manager referral; urgent safeguarding/support through existing approved procedures in parallel; no bypass or automated legal determination.
+* Named interim owner: record the actual named accepting recovery representative for each case, responsible until explicit acceptance by an authorised recipient. If not yet assigned, show unassigned/outstanding on a monitored worklist and require an approved duty owner/assignment procedure before live use; do not invent a named person.
+* Maximum pending time (proposed): one business day before mandatory review/escalation, not resolution or automatic clearance; urgent matters immediately through approved procedures. Display original flag timestamp, age, due date, owner, reason and overdue status.
+* Held transfers: Daniel supports only if the original flag, hold and review obligations travel with the case; authorised recipient explicitly accepts; prior owner stays responsible until then. No transfer lifts the hold or resets the clock. Audit changes; clearance requires separate authorised decision (not built into prototype).
+* Go-live gate: T-01 must record approved criteria, precedence, actual named duty/interim ownership mechanism, maximum pending time, authorised compliance and senior escalation recipients/channels, monitoring coverage and escalation procedure. No launch while unresolved.
+Daniel's 11 Dec response requests the written criteria and formal T-01 approval; none of the criteria, deadlines or recipients are approved by this note.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,57600,57600,,0%,57600,57600,,,CDLT-27,CDLT-18,,,,,,,CDLT-30,,,,,,,,,,{},,0|i0001e:i,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,09/Dec/26 6:09 PM
+US-03 – Determine whether collections action is required,CDLT-9,10008,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,High,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:08 PM,10/Dec/26 6:56 PM,,,,0,control-overhead,dependency-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
 
 As a verified customer, I want my outstanding balance status to determine the appropriate next step, so that I am not asked to make an unnecessary commitment.
 
@@ -330,7 +403,7 @@ Source: smart_recovery_to_be_v4_annotated.bpmn; O-02 Phase 1 pilot.
 
 h2. Prioritisation and readiness — Priya review 10 December
 
-MoSCoW: must-have. Readiness: dependency-gated. Design positive/zero/unknown balance branches now; live implementation waits for authorised balance source and hand-off.  
+MoSCoW: must-have. Readiness: dependency-gated. Design positive/zero/unknown balance branches now; live implementation waits for authorised balance source and hand-off.    
 Original estimate: 12 person-hours (provisional planning estimate; delivery team to validate, excludes elapsed approval wait).
 
 h2. Daniel review — 10 December
@@ -339,8 +412,12 @@ Value classification: control-overhead. Labour estimate 12h × £75/h = £900 in
 
 h2. Audit acceptance criterion
 
-Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains balance-state decision and reason, including uncertain and settled, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,43200,43200,,0%,43200,43200,,,CDLT-8,CDLT-16,,,,,,,CDLT-10,,,,,,,,,,{},,0|i0001f:,,,10002,CDLT-3,E01 – Secure access and eligibility,To Do,09/Dec/26 6:08 PM
-US-04 – Determine my pilot eligibility,CDLT-10,10009,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:08 PM,10/Dec/26 11:04 AM,,,,0,control-overhead,decision-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
+Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains balance-state decision and reason, including uncertain and settled, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.
+
+h2. Priya prototype review — 10 December 18:46
+
+Priya's 10 Dec 18:46 product review clarifies the existing hand-off intent: once a verified account's balance is evaluated as missing or contradictory, invoke the shared CDLT-16 assisted hand-off automatically, with the permitted reason/context; do not wait for a customer to click Request help. Display a clear outcome and next steps, including an outstanding state if delivery fails. Settled and confirmed outstanding branches are unchanged. Gareth/Daniel may propose a different rule for explicit approval; production data/control approval remains open.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,43200,43200,,0%,43200,43200,,,CDLT-8,CDLT-16,,,,,,,CDLT-10,,,,,,,,,,{},,0|i0001f:,,,10002,CDLT-3,E01 – Secure access and eligibility,To Do,09/Dec/26 6:08 PM
+US-04 – Determine my pilot eligibility,CDLT-10,10009,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:08 PM,10/Dec/26 6:56 PM,,,,0,control-overhead,decision-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
 
 As a customer with a confirmed overdue balance, I want the pilot eligibility rules applied to my account, so that I am offered only suitable recovery options.
 
@@ -358,7 +435,7 @@ Source: smart_recovery_to_be_v4_annotated.bpmn; O-02 Phase 1 pilot.
 
 h2. Prioritisation and readiness — Priya review 10 December
 
-MoSCoW: must-have. Readiness: decision-gated. Mock eligible/ineligible/unknown states now; production eligibility depends on approved rules.  
+MoSCoW: must-have. Readiness: decision-gated. Mock eligible/ineligible/unknown states now; production eligibility depends on approved rules.    
 Original estimate: 16 person-hours (provisional planning estimate; delivery team to validate, excludes elapsed approval wait).
 
 h2. Daniel review — 10 December
@@ -367,26 +444,30 @@ Value classification: control-overhead. Labour estimate 16h × £75/h = £1200 i
 
 h2. Audit acceptance criterion
 
-Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains eligibility outcome, reason and rule version, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,57600,57600,,0%,57600,57600,,,CDLT-27,CDLT-9,CDLT-16,,,,,,CDLT-15,CDLT-11,,,,,,,,,{},,0|i0001t:,,,10002,CDLT-3,E01 – Secure access and eligibility,To Do,09/Dec/26 6:08 PM
-US-09 – Request assistance for a recovery concern,CDLT-15,10014,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,High,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:09 PM,10/Dec/26 11:05 AM,,,,0,control-overhead,dependency-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
+Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains eligibility outcome, reason and rule version, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.
+
+h2. Priya prototype review — 10 December 18:46
+
+Priya's 10 Dec 18:46 product review clarifies the existing hand-off intent: on a verified account's ineligible or unknown eligibility result, invoke CDLT-16 automatically, without requiring a separate support request. Block promise capture, show clear outcome and next steps, and retain outstanding delivery failures. Reuse relevant open cases; do not create duplicates on refresh or return. Gareth/Daniel may propose a different rule for explicit approval; actual eligibility criteria remain open.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,57600,57600,,0%,57600,57600,,,CDLT-27,CDLT-9,CDLT-16,,,,,,CDLT-15,CDLT-11,,,,,,,,,{},,0|i0001t:,,,10002,CDLT-3,E01 – Secure access and eligibility,To Do,09/Dec/26 6:08 PM
+US-09 – Request assistance for a recovery concern,CDLT-15,10014,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,High,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:09 PM,11/Dec/26 9:55 AM,,,,0,control-overhead,dependency-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
 
 As a verified customer, I want to request appropriate human support, so that I can resolve hardship, vulnerability, disputes or payment-plan questions that self-service cannot address.
 
 h2. Acceptance criteria
 
 # Given I select support, when I identify my concern, then an accessible support option captures the reason and initiates the existing assisted-service path.
-# Given I request a payment plan, when the request is processed, then the portal explains that self-service plans are unavailable and offers assisted support.
+# Given a verified customer selects a payment-plan enquiry, when the request is processed, then the portal explains that plans are not available online and automatically initiates the existing assisted-service hand-off (US-10 / CDLT-16) with reason “payment-plan enquiry”, without requiring a second request. Show the actual hand-off status, case reference and clear next steps without a promised timeframe; failed or uncertain delivery remains outstanding.
 # Given I request help, when the request is passed onward, then no automated specialist decision or payment-plan agreement is made.
 
 h2. Traceability, dependencies and boundary
 
 Choose → Choice → PlanQuery → PlanUnavailable. Depends on US-01, US-04 where eligible. Boundary: customer-initiated request; US-10 prepares hand-off.
 
-Source: smart_recovery_to_be_v4_annotated.bpmn; O-02 Phase 1 pilot.
+Source: submissions/phase-2/to_be_diagram.bpmn (V4); O-02 Phase 1 pilot.
 
 h2. Prioritisation and readiness — Priya review 10 December
 
-MoSCoW: must-have. Readiness: dependency-gated. Mock support and plan-unavailable screen now. Self-service payment plan selection is explicitly excluded from Phase 1 and Phase 4 prototype per Priya; any future idea belongs on a later-consideration slide only.  
+MoSCoW: must-have. Readiness: dependency-gated. Mock support and plan-unavailable screen now. Self-service payment plan selection is explicitly excluded from Phase 1 and Phase 4 prototype per Priya; any future idea belongs on a later-consideration slide only.      
 Original estimate: 12 person-hours (provisional planning estimate; delivery team to validate, excludes elapsed approval wait).
 
 h2. Daniel review — 10 December
@@ -395,7 +476,15 @@ Value classification: control-overhead. Labour estimate 12h × £75/h = £900 in
 
 h2. Audit acceptance criterion
 
-Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains support request reason and routing outcome; minimise sensitive details, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,43200,43200,,0%,43200,43200,,,CDLT-10,CDLT-16,,,,,,,,,,,,,,,,,{},,0|i0001w:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,09/Dec/26 6:09 PM
+Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains support request reason and routing outcome; minimise sensitive details, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.
+
+h2. Gareth prototype review — 11 December 09:35
+
+Historical recommendation (subsequently approved by Priya on 11 December at 09:54): Gareth recommends that selecting a payment-plan enquiry itself constitutes the request for assisted support; no second request should be needed. BPMN automatic hand-off differs from current US-09 wording and prototype two-click path. Priya has now confirmed the automatic hand-off; the prototype must be aligned. Self-service plan selection remains excluded; no specialist routing or actual plan agreement.
+
+h2. Priya final product decision — 11 December 09:54
+
+P01 — APPROVED by Priya Nair on 11 December 2026 at 09:54 (product/scope decision). Selecting a payment-plan enquiry is the customer's request for assistance: explain that plans are unavailable online and automatically initiate the existing shared representative hand-off with reason “payment-plan enquiry” (US-10 / CDLT-16); do not require a second help request. Show case reference, actual simulated delivery/acceptance status and next steps without a promised timeframe. On failed or uncertain delivery, explain the outstanding state rather than claiming a representative has received it. No plan selection, instalment logic, specialist routing or payment agreement. Align the plan-unavailable screen, BPMN interpretation and annotations in the same change. Production integration and operational decisions remain gated under T-01/T-02.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,43200,43200,,0%,43200,43200,,,CDLT-10,CDLT-16,,,,,,,,,,,,,,,,,{},,0|i0001w:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,09/Dec/26 6:09 PM
 US-16 – Close and classify inactive portal sessions,CDLT-22,10021,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:09 PM,10/Dec/26 11:24 AM,,,,0,control-overhead,decision-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
 
 As a customer who leaves the portal inactive, I want my session to end safely without recording an unintended promise, so that my information and intentions remain protected.
@@ -452,14 +541,14 @@ Value classification: value-driver. Labour estimate 12h × £75/h = £900 indica
 h2. Audit acceptance criterion
 
 Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains form entry/submit attempt stage without retaining unapproved drafts, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,43200,43200,,0%,43200,43200,,,CDLT-10,,,,,,,,CDLT-12,CDLT-23,,,,,,,,,{},,0|i0001z:,,,10003,CDLT-4,E02 – Promise-to-pay self-service,To Do,09/Dec/26 6:08 PM
-US-06 – Validate my proposed commitment,CDLT-12,10011,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,High,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:08 PM,10/Dec/26 11:05 AM,09/Dec/26 6:16 PM,,,0,decision-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,value-driver,,,,"h2. User story
+US-06 – Validate my proposed commitment,CDLT-12,10011,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,High,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:08 PM,11/Dec/26 9:53 AM,09/Dec/26 6:16 PM,,,0,decision-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,value-driver,,,,"h2. User story
 
 As an eligible customer, I want my proposed amount and date checked against approved rules, so that I do not submit an invalid commitment.
 
 h2. Acceptance criteria
 
 # Given a complete proposal satisfying approved rules, when submitted for validation, then it is passed for saving.
-# Given an amount or date is missing, malformed or fails an approved rule, when validation runs, then the proposal is not saved and a clear failure reason is shown and supplied to the shared assisted-service path.
+# Given an amount or date is missing or malformed, when validation runs, then no promise is saved, an accessible inline error allows correction up to the approved attempt cap (D01), and no case is created solely for a correctable error within that cap. Given the cap is exhausted or an approved business rule fails, then the proposal is not saved, a clear reason is shown and the shared assisted-service path is initiated.
 # Given the applicable rules cannot be evaluated, when submission is attempted, then the portal does not report success and supplies a failure reason for review.
 
 h2. Traceability, dependencies and boundary
@@ -470,7 +559,7 @@ Source: smart_recovery_to_be_v4_annotated.bpmn; O-02 Phase 1 pilot.
 
 h2. Prioritisation and readiness — Priya review 10 December
 
-MoSCoW: must-have. Readiness: decision-gated. Draft validation test cases now; live validation waits for approved amount/date rules and form/hand-off dependencies.  
+MoSCoW: must-have. Readiness: decision-gated. Draft validation test cases now; live validation waits for approved amount/date rules and form/hand-off dependencies.      
 Original estimate: 16 person-hours (provisional planning estimate; delivery team to validate, excludes elapsed approval wait).
 
 h2. Daniel review — 10 December
@@ -479,8 +568,16 @@ Value classification: value-driver. Labour estimate 16h × £75/h = £1200 indic
 
 h2. Audit acceptance criterion
 
-Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains validation outcome, reason and rule version, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,57600,57600,,0%,57600,57600,,,CDLT-27,CDLT-11,CDLT-16,,,,,,CDLT-13,,,,,,,,,,{},,0|i0002c:,,,10003,CDLT-4,E02 – Promise-to-pay self-service,To Do,09/Dec/26 6:08 PM
-US-07 – Record my promise once and reliably,CDLT-13,10012,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:08 PM,10/Dec/26 11:23 AM,,,,0,decision-gated,integration-risk,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,value-driver,,,"h2. User story
+Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains validation outcome, reason and rule version, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.
+
+h2. Gareth prototype review — 11 December 09:35
+
+Gareth supports inline correction for simple missing or malformed inputs, subject to a bounded number of attempts. The exact cap, counter/reset policy and amount/date rules remain OPEN under D01; any synthetic cap is illustrative only. A corrected input can proceed to validation; an approved business-rule failure, unavailable rules, or exhausted correction attempts must block saving and initiate the shared representative hand-off (CDLT-16), without unnecessary duplicate cases. Do not conflate input-format validation with business-rule validation. Audit outcome, reason, attempt count and rule version where available, without retaining unnecessary draft data.
+
+h2. Daniel prototype review — 11 December 09:48
+
+D01 remains OPEN. Daniel supports bounded inline correction in principle, not a formal approval. Given blank/malformed inputs, when validation fails, then show the stated configurable attempt cap and remaining attempts, record each failed validation attempt (actor/system, timestamp, correlation ID, reason, attempt count and applicable rule version), and allow explicit correction only within the cap. On exhaustion, an approved business-rule failure, or unavailable rules, block the save and initiate assisted review. Never silently retry, silently correct, or bypass a business-rule failure. A synthetic three-attempt setting is illustrative only; actual cap, reset policy and amount/date rules require T-01 sign-off. Avoid raw credentials and unnecessary draft contents.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,57600,57600,,0%,57600,57600,,,CDLT-27,CDLT-11,CDLT-16,,,,,,CDLT-13,,,,,,,,,,{},,0|i0002c:,,,10003,CDLT-4,E02 – Promise-to-pay self-service,To Do,09/Dec/26 6:08 PM
+US-07 – Record my promise once and reliably,CDLT-13,10012,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:08 PM,11/Dec/26 9:52 AM,,,,0,decision-gated,integration-risk,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,value-driver,,,"h2. User story
 
 As a customer submitting a valid promise, I want it recorded once with a reliable reference, so that my commitment is accurately available for recovery activity.
 
@@ -498,7 +595,7 @@ Source: smart_recovery_to_be_v4_annotated.bpmn; O-02 Phase 1 pilot.
 
 h2. Prioritisation and readiness — Priya review 10 December
 
-MoSCoW: must-have. Readiness: decision-gated. Prototype successful/failed save and duplicate scenarios with synthetic records now; live persistence waits for approved authoritative write source, reconciliation and validation.    
+MoSCoW: must-have. Readiness: decision-gated. Prototype successful/failed save and duplicate scenarios with synthetic records now; live persistence waits for approved authoritative write source, reconciliation and validation.        
 Original estimate: 64 person-hours (provisional planning estimate; delivery team to validate, excludes elapsed approval wait).
 
 h2. Daniel review — 10 December
@@ -511,9 +608,24 @@ Given the action occurs, when the approved audit record is inspected by an autho
 
 h2. Gareth review — live integration risk R01
 
-Provisional estimate increased from 32h to 64h; planning range 48–96h pending D05 discovery. 12h design/write contract, 20h implementation of idempotency and durable reference, 16h reconciliation and failure recovery, 16h integration/concurrency/negative-path testing. Assumes authorised test environment and supported write mechanism; excludes approval wait and major legacy remediation. No supported write mechanism = stop/replan, not direct unsupported database writes.
-4. Given parallel or retried submissions with the same idempotency key, when tested against the approved integration, then at most one committed promise exists and confirmed retries return the same reference.
-5. Given a timeout, partial failure or conflicting response, when reconciliation is performed, then the authoritative result is checked before retry; unresolved cases remain pending for controlled assisted review, with no false success or duplicate commitment. Verify recovery after restart and record test evidence. No live release until D05 owner accepts feasibility.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,230400,230400,,0%,230400,230400,,,CDLT-12,CDLT-28,CDLT-16,,,,,,CDLT-14,CDLT-29,,,,,,,,,{},,0|i0002h:,,,10003,CDLT-4,E02 – Promise-to-pay self-service,To Do,09/Dec/26 6:08 PM
+Provisional estimate increased from 32h to 64h; planning range 48–96h pending D05 discovery. 12h design/write contract, 20h implementation of idempotency and durable reference, 16h reconciliation and failure recovery, 16h integration/concurrency/negative-path testing. Assumes authorised test environment and supported write mechanism; excludes approval wait and major legacy remediation. No supported write mechanism = stop/replan, not direct unsupported database writes.    
+4. Given parallel or retried submissions with the same idempotency key, when tested against the approved integration, then at most one committed promise exists and confirmed retries return the same reference.    
+5. Given a timeout, partial failure or conflicting response, when reconciliation is performed, then the authoritative result is checked before retry; unresolved cases remain pending for controlled assisted review, with no false success or duplicate commitment. Verify recovery after restart and record test evidence. No live release until D05 owner accepts feasibility.
+
+h2. Gareth prototype review — 11 December 09:35
+
+D01 — OPEN: Gareth recommends a newly confirmed promise supersede the prior active commitment to prevent conflicting recovery amounts, with the previous record preserved for authorised audit/recovery review. This is a recommendation, not approved policy; Daniel to confirm financial/compliance treatment and Priya to confirm scope if needed. Do not implement automatic supersession or assume multiple active promises are permitted in the prototype. If approved later, supersession must be atomic with a confirmed new save, preserve original reference and history, and never supersede on failed/uncertain writes. Preserving prior records does not reinstate deferred US-21 interaction-history UI.
+
+h2. Daniel prototype review — 11 December 09:48
+
+D01 remains OPEN. Daniel supports Gareth's supersession proposal in principle subject to these release conditions, not formal approval:
+
+* Given a distinct newly validated promise and an existing active promise, when the new write is authoritatively confirmed under an approved supersession policy, then the prior commitment ceases to be active atomically with the new one; preserve the original promise record, original reference, amount, date and timestamp immutably. Represent the superseded status via a linked event or separate state, not an overwrite of the original record.
+* Given a case/account is under compliance hold, when a new promise or supersession is attempted, then block the write and supersession; retain the existing record and hold and audit the blocked attempt.
+* Given the new write fails or is uncertain, then do not supersede the old promise, do not confirm the new one, and require authoritative reconciliation before another write where uncertain. Retrying the same submission returns the original reference and does not supersede itself.
+* Given supersession is confirmed, then the audit event links the old and new references, authorised actor, timestamp, correlation reference and outcome; test concurrency/idempotency and audit immutability.
+* M2 commitment counts and promised values include only the latest active promise per applicable account at the agreed reporting point (CDLT-24); historic records remain available for authorised audit, not counted twice, not treated as cash. Preserve raw submission events separately for operational save diagnostics.
+Do not implement as settled production policy or reinstate US-21. Formal D01 approval, data contract and re-estimation as needed precede release.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,230400,230400,,0%,230400,230400,,,CDLT-12,CDLT-28,CDLT-16,,,,,,CDLT-14,CDLT-29,,,,,,,,,{},,0|i0002h:,,,10003,CDLT-4,E02 – Promise-to-pay self-service,To Do,09/Dec/26 6:08 PM
 US-08 – Receive clear confirmation of my recorded promise,CDLT-14,10013,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,High,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:08 PM,10/Dec/26 11:24 AM,,,,0,dependency-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,value-driver,,,,"h2. User story
 
 As a customer whose promise has been recorded, I want a clear confirmation of its details, so that I know exactly what I have committed to.
@@ -542,7 +654,7 @@ Value classification: value-driver. Labour estimate 8h × £75/h = £600 indicat
 h2. Audit acceptance criterion
 
 Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains confirmation shown against confirmed saved reference; no payment event, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,28800,28800,,0%,28800,28800,,,CDLT-13,,,,,,,,CDLT-24,CDLT-30,,,,,,,,,{},,0|i0002t:,,,10003,CDLT-4,E02 – Promise-to-pay self-service,To Do,09/Dec/26 6:08 PM
-US-18 – Measure customer self-service outcomes,CDLT-24,10023,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,High,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:10 PM,10/Dec/26 11:24 AM,,,,0,decision-gated,measurement-enabler,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
+US-18 – Measure customer self-service outcomes,CDLT-24,10023,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,High,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:10 PM,11/Dec/26 9:52 AM,,,,0,decision-gated,measurement-enabler,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
 
 As a recovery operations manager, I want to measure account visibility, promise capture and confirmation outcomes, so that I can assess whether the pilot reduces unnecessary administration and improves self-service.
 
@@ -560,7 +672,7 @@ Source: smart_recovery_to_be_v4_annotated.bpmn; O-02 Phase 1 pilot.
 
 h2. Prioritisation and readiness — Priya review 10 December
 
-MoSCoW: must-have. Readiness: decision-gated. Draft M1–M3 report and ROI metric definitions now; real measurement waits for approved source, baseline and captured events.  
+MoSCoW: must-have. Readiness: decision-gated. Draft M1–M3 report and ROI metric definitions now; real measurement waits for approved source, baseline and captured events.    
 Original estimate: 28 person-hours (provisional planning estimate; delivery team to validate, excludes elapsed approval wait).
 
 h2. Daniel review — 10 December
@@ -573,7 +685,11 @@ Given the action occurs, when the approved audit record is inspected by an autho
 
 h2. Proposed pilot measurement and pause gates — Daniel/Gareth approval required
 
-Finance baseline £8m gross collections/month (FA-09; confirm comparable pilot cohort and timing); forecast uplift assumption 2.5% on addressable adopted share, not target against entire portfolio; baseline 38% addressable (FA-03), 40% uptake proxy (SN-099; not observed). Proposed uptake target ≥40% eligible customers offered PTP saving a promise; weekly trend, minimum cohort size agreed before launch. M1 baseline Jan–Feb 2026 status-check time 51.02h/month / 1,899 monthly active accounts = 1.61 minutes/account; provisional target 20% lower (≤1.29 min/account); status enquiries/account and repeat contact baseline require pre-pilot cohort measurement (do not invent). M2 proposed ≥95% valid submission saves; median save time ≤2 minutes (provisional UX target); new feature baseline not available. M3 proposed repeat contact ≤80% of matched pre-pilot rate; baseline to measure pre-launch using agreed observation window. Review weekly and at pilot month-end. If realised uplift below break-even (prior base ~1.03% conditional on model), sustained uptake below 40%, or material control failure, pause expansion and investigate; exact decision windows/minimum samples Daniel to approve. No automatic launch or cash benefit attribution. Track capacity at £22/h separately, zero cash conversion unless demonstrated.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,100800,100800,,0%,100800,100800,,,CDLT-28,CDLT-14,,,,,,,CDLT-30,,,,,,,,,,{},,0|i00030:,,,10005,CDLT-6,E04 – Operational visibility and measurement,To Do,09/Dec/26 6:10 PM
+Finance baseline £8m gross collections/month (FA-09; confirm comparable pilot cohort and timing); forecast uplift assumption 2.5% on addressable adopted share, not target against entire portfolio; baseline 38% addressable (FA-03), 40% uptake proxy (SN-099; not observed). Proposed uptake target ≥40% eligible customers offered PTP saving a promise; weekly trend, minimum cohort size agreed before launch. M1 baseline Jan–Feb 2026 status-check time 51.02h/month / 1,899 monthly active accounts = 1.61 minutes/account; provisional target 20% lower (≤1.29 min/account); status enquiries/account and repeat contact baseline require pre-pilot cohort measurement (do not invent). M2 proposed ≥95% valid submission saves; median save time ≤2 minutes (provisional UX target); new feature baseline not available. M3 proposed repeat contact ≤80% of matched pre-pilot rate; baseline to measure pre-launch using agreed observation window. Review weekly and at pilot month-end. If realised uplift below break-even (prior base ~1.03% conditional on model), sustained uptake below 40%, or material control failure, pause expansion and investigate; exact decision windows/minimum samples Daniel to approve. No automatic launch or cash benefit attribution. Track capacity at £22/h separately, zero cash conversion unless demonstrated.
+
+h2. Daniel prototype review — 11 December 09:48
+
+Daniel's 11 Dec condition: once the supersession policy is approved, M2 active-commitment counts and promised-value totals must use only the latest active promise per applicable account at the agreed reporting point; superseded commitments must never inflate these measures. Keep immutable historical records and linked audit events for authorised review. Separate raw submission-attempt/success/time-to-save diagnostics from active-commitment counts; preserve historical attempt evidence and agree precise M2 denominator/window under D06 rather than double-counting commitments. Promised value is not actual collections. Baselines, targets, attribution, cohort and pause thresholds remain OPEN. Synthetic prototype activity is functional evidence only, never evidence of realised value, adoption, cash or ROI.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,100800,100800,,0%,100800,100800,,,CDLT-28,CDLT-14,,,,,,,CDLT-30,,,,,,,,,,{},,0|i00030:,,,10005,CDLT-6,E04 – Operational visibility and measurement,To Do,09/Dec/26 6:10 PM
 US-13 – Refer a case for manual manager intervention,CDLT-19,10018,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,High,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:09 PM,10/Dec/26 11:23 AM,,,,0,control-overhead,decision-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
 
 As a recovery representative, I want to send an actionable manager referral through the approved channel, so that a case requiring managerial input reaches the right decision-maker.
@@ -606,7 +722,7 @@ Given the action occurs, when the approved audit record is inspected by an autho
 h2. Gareth review
 
 Manager referral channel, delivery acknowledgement and acceptance timing remain proposals until validated against actual queue capacity under D03. No assumed one-business-day acceptance SLA or confirmed senior escalation route.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,43200,43200,,0%,43200,43200,,,CDLT-18,CDLT-27,,,,,,,CDLT-20,,,,,,,,,,{},,0|i0003n:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,09/Dec/26 6:09 PM
-US-14 – Resolve failed manager referral delivery safely,CDLT-20,10019,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,High,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:09 PM,10/Dec/26 11:30 AM,,,,0,control-overhead,decision-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
+US-14 – Resolve failed manager referral delivery safely,CDLT-20,10019,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,High,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:09 PM,11/Dec/26 9:52 AM,,,,0,control-overhead,decision-gated,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
 
 As a recovery representative, I want failed manager referral attempts to follow a controlled retry and escalation path, so that unresolved cases are not lost or retried indefinitely.
 
@@ -624,7 +740,7 @@ Source: smart_recovery_to_be_v4_annotated.bpmn; O-02 Phase 1 pilot.
 
 h2. Prioritisation and readiness — Priya review 10 December
 
-MoSCoW: must-have. Readiness: decision-gated. Mock failed delivery and retry/exhaustion states now; real execution waits for Gareth's approved limit, timing, channel and SLA. Safe failure handling remains a release requirement.      
+MoSCoW: must-have. Readiness: decision-gated. Mock failed delivery and retry/exhaustion states now; real execution waits for Gareth's approved limit, timing, channel and SLA. Safe failure handling remains a release requirement.          
 Original estimate: 20 person-hours (provisional planning estimate; delivery team to validate, excludes elapsed approval wait).
 
 h2. Daniel review — 10 December
@@ -637,8 +753,16 @@ Given the action occurs, when the approved audit record is inspected by an autho
 
 h2. Gareth review — unresolved operational escalation
 
-Two retries (three attempts total), timing and escalation SLA are proposals only; Gareth will validate against queue capacity before accepting. The senior operations recipient, authorised channel and fallback are not identified; do not present them as agreed or route to a fictitious recipient. Phase 4 prototype must use synthetic data and show the senior escalation state explicitly labelled “Unresolved — recipient, channel and SLA not agreed”. No simulated successful delivery to an invented recipient. Any retry limit/count used for demonstration is illustrative and visibly labelled proposed/not agreed; do not hard-code two retries as an approved policy. Gareth approved this prototype boundary on 10 December at 11:28 UK. Live release requires D03 approval of bounded retry policy and named escalation responsibility. Until confirmed, retain named representative ownership, visible due date and open worklist; follow only an existing approved urgent exception procedure where available. Never auto-close or bypass compliance hold.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,72000,72000,,0%,72000,72000,,,CDLT-27,CDLT-19,,,,,,,CDLT-30,,,,,,,,,,{},,0|i0003w:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,09/Dec/26 6:09 PM
-US-19 – Measure assisted service and follow-up performance,CDLT-25,10024,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:10 PM,10/Dec/26 11:30 AM,,,,0,dependency-gated,measurement-enabler,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
+Two retries (three attempts total), timing and escalation SLA are proposals only; Gareth will validate against queue capacity before accepting. The senior operations recipient, authorised channel and fallback are not identified; do not present them as agreed or route to a fictitious recipient. Phase 4 prototype must use synthetic data and show the senior escalation state explicitly labelled “Unresolved — recipient, channel and SLA not agreed”. No simulated successful delivery to an invented recipient. Any retry limit/count used for demonstration is illustrative and visibly labelled proposed/not agreed; do not hard-code two retries as an approved policy. Gareth approved this prototype boundary on 10 December at 11:28 UK. Live release requires D03 approval of bounded retry policy and named escalation responsibility. Until confirmed, retain named representative ownership, visible due date and open worklist; follow only an existing approved urgent exception procedure where available. Never auto-close or bypass compliance hold.
+
+h2. Gareth prototype review — 11 December 09:35
+
+Gareth confirms failed referral handling makes operational sense in principle, provided outstanding failures and unresolved senior escalation are visible on the representative worklist (not only in the audit log), with retained owner, attempt history, due date or explicitly unresolved deadline and next action. D03/D07 to confirm named monitoring responsibility and queue capacity. Senior escalation remains labelled “Unresolved — senior escalation recipient, channel and SLA not agreed.” No threshold, recipient or SLA approved.
+
+h2. Daniel prototype review — 11 December 09:48
+
+Explicit go-live condition (D03/D07): named authorised senior escalation recipient and channel, accountable monitoring role, fallback, agreed retry policy and SLA must be confirmed before live pilot launch. Until approved, senior escalation is unresolved; retain the original owner, attempt history and outstanding worklist item; no fictional routing, no automated closure. Daniel's 11 Dec support does not approve any recipient or threshold.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,72000,72000,,0%,72000,72000,,,CDLT-27,CDLT-19,,,,,,,CDLT-30,,,,,,,,,,{},,0|i0003w:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,09/Dec/26 6:09 PM
+US-19 – Measure assisted service and follow-up performance,CDLT-25,10024,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:10 PM,11/Dec/26 9:52 AM,,,,0,dependency-gated,measurement-enabler,must-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
 
 As a recovery operations manager, I want to measure hand-off completeness and case follow-up performance, so that I can identify operational bottlenecks and accountability gaps.
 
@@ -668,11 +792,15 @@ Given the action occurs, when the approved audit record is inspected by an autho
 
 h2. Essential pilot control and adoption metrics (Daniel feedback)
 
-M4 proposed ≥95% complete hand-offs, median acceptance within one business day (proposal only; not agreed; Gareth must check actual queue capacity and authorised owners must confirm a feasible SLA before launch; any example in the prototype must be visibly labelled proposed/not agreed); baseline pre-pilot sample. M5 owner+due-date coverage target 100%; FA-06 indicative missed/late follow-up baseline 14%, target ≤10% (proposal), pause expansion if >14% or any unowned overdue flagged case; validate denominator = due actions in period with completion timestamp, missing completion counts as overdue after deadline. Do not infer actual completion from next_follow_up_date alone.    
-4. Given pilot roster and audit records, when weekly adoption is reported, then active trained representatives using the approved workflow / trained representatives assigned eligible pilot cases is shown (proposed target ≥90%; baseline new tool not available; adoption pause gate and observation window require joint approval, not an agreed trigger; distinguish assigned and trained denominators).    
-5. Given activity tracker and approved pilot source, when spreadsheet drift is assessed, then spreadsheet-source activity share and spreadsheet reconciliation hours are measured on comparable cohort/period. Jan–Feb 2026 deduped baseline 2,387/9,487 = 25.16% spreadsheet-source activities; reconciliation 105.03h/month. Proposed targets ≤20% share and ≤84.02h/month (20% reduction); investigate weekly increases, pause expansion if sustained drift above matched baseline for two consecutive weeks. Include representative feedback and spot-check unlogged workarounds; denominator/thresholds and sample size to approve. Report missing data, no claims of savings until validated.    
-6. Given any missed-follow-up or adoption pause threshold is breached, when weekly governance review occurs, then record named owner, corrective action and review date; Priya/Daniel/Gareth decide pause or resume, not automatic system action.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,86400,86400,,0%,86400,86400,,,CDLT-28,CDLT-18,,,,,,,CDLT-30,,,,,,,,,,{},,0|i00040:,,,10005,CDLT-6,E04 – Operational visibility and measurement,To Do,09/Dec/26 6:10 PM
-T-03 – Train representatives and deliver controlled pilot rollout,CDLT-30,10029,Task,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,10/Dec/26 11:22 AM,10/Dec/26 11:30 AM,,,,0,control-overhead,must-have,o-02,owner-unconfirmed,phase-1,phase-3-backlog,placeholder-estimate,rollout,smart-recovery,start-now,"h2. Purpose
+M4 proposed ≥95% complete hand-offs, median acceptance within one business day (proposal only; not agreed; Gareth must check actual queue capacity and authorised owners must confirm a feasible SLA before launch; any example in the prototype must be visibly labelled proposed/not agreed); baseline pre-pilot sample. M5 owner+due-date coverage target 100%; FA-06 indicative missed/late follow-up baseline 14%, target ≤10% (proposal), pause expansion if >14% or any unowned overdue flagged case; validate denominator = due actions in period with completion timestamp, missing completion counts as overdue after deadline. Do not infer actual completion from next_follow_up_date alone.      
+4. Given pilot roster and audit records, when weekly adoption is reported, then active trained representatives using the approved workflow / trained representatives assigned eligible pilot cases is shown (proposed target ≥90%; baseline new tool not available; adoption pause gate and observation window require joint approval, not an agreed trigger; distinguish assigned and trained denominators).      
+5. Given activity tracker and approved pilot source, when spreadsheet drift is assessed, then spreadsheet-source activity share and spreadsheet reconciliation hours are measured on comparable cohort/period. Jan–Feb 2026 deduped baseline 2,387/9,487 = 25.16% spreadsheet-source activities; reconciliation 105.03h/month. Proposed targets ≤20% share and ≤84.02h/month (20% reduction); investigate weekly increases, pause expansion if sustained drift above matched baseline for two consecutive weeks. Include representative feedback and spot-check unlogged workarounds; denominator/thresholds and sample size to approve. Report missing data, no claims of savings until validated.      
+6. Given any missed-follow-up or adoption pause threshold is breached, when weekly governance review occurs, then record named owner, corrective action and review date; Priya/Daniel/Gareth decide pause or resume, not automatic system action.
+
+h2. Daniel prototype review — 11 December 09:48
+
+Daniel reconfirms missed/late follow-up, representative adoption and spreadsheet drift-back measures as mandatory; CDLT-25 remains Must-have / Highest. Baselines, denominators, targets, review windows and pause/resume thresholds are OPEN under D06, with roster/queue capacity under D07. Retain the previously documented 14% indicative follow-up baseline, 25.16% spreadsheet-source share and 105.03h/month reconciliation baseline as provisional evidence subject to comparable pilot measurement; all targets remain proposed. Display missing data honestly. No fictional prototype measure may be used as value evidence or proof of staff adoption/savings.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,86400,86400,,0%,86400,86400,,,CDLT-28,CDLT-18,,,,,,,CDLT-30,,,,,,,,,,{},,0|i00040:,,,10005,CDLT-6,E04 – Operational visibility and measurement,To Do,09/Dec/26 6:10 PM
+T-03 – Train representatives and deliver controlled pilot rollout,CDLT-30,10029,Task,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Highest,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,10/Dec/26 11:22 AM,11/Dec/26 9:52 AM,,,,0,control-overhead,must-have,o-02,owner-unconfirmed,phase-1,phase-3-backlog,placeholder-estimate,rollout,smart-recovery,start-now,"h2. Purpose
 
 Address ADKAR knowledge, ability and reinforcement gaps and Gareth's 10 December feedback; support the proposed 90% representative adoption target. Training and rollout lead: UNASSIGNED. Gareth Evans is a proposed candidate only; he has explicitly not accepted this responsibility. Priya Nair is proposed accountable for launch/hold; confirm both roles before rollout. Gareth's availability depends on protected training time and validated queue capacity.
 
@@ -695,8 +823,12 @@ Must-have; start-now for preparation, decision-gated for live rollout. Placehold
 
 h2. Gareth confirmation — 10 December, 11:28 UK
 
-Gareth accepted the backlog amendments and authorised Phase 4 synthetic-data prototyping only. He did not accept the training lead role, roster, effort, SLAs or live launch. Training preparation can proceed with synthetic cases; actual rollout requires D07 approval.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,144000,144000,,0%,144000,144000,,,CDLT-27,CDLT-28,CDLT-14,CDLT-20,CDLT-21,CDLT-22,CDLT-24,CDLT-25,,,,,,,,,,,{},,0|i0004a:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,10/Dec/26 11:22 AM
-US-17 – Review permitted unsubmitted promise drafts,CDLT-23,10022,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Low,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:10 PM,10/Dec/26 11:05 AM,,,,0,control-overhead,decision-gated,nice-to-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
+Gareth accepted the backlog amendments and authorised Phase 4 synthetic-data prototyping only. He did not accept the training lead role, roster, effort, SLAs or live launch. Training preparation can proceed with synthetic cases; actual rollout requires D07 approval.
+
+h2. Daniel prototype review — 11 December 09:48
+
+Explicit go-live conditions following Daniel's 11 Dec review: confirm named authorised compliance and senior escalation recipients/channels and duty/worklist monitoring responsibility, approved D01/D02 controls and escalation/queue capacity, KPI baselines/targets including missed follow-up, adoption and spreadsheet drift-back under D06. Train on approved bounded validation, immutable supersession/audit and held-case transfer safeguards only after approval; use synthetic scenarios for practice, not value evidence. No launch while critical decisions or recipients remain unresolved. Training lead and 40h effort remain unconfirmed placeholders.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,144000,144000,,0%,144000,144000,,,CDLT-27,CDLT-28,CDLT-14,CDLT-20,CDLT-21,CDLT-22,CDLT-24,CDLT-25,,,,,,,,,,,{},,0|i0004a:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,10/Dec/26 11:22 AM
+US-17 – Review permitted unsubmitted promise drafts (deferred),CDLT-23,10022,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Low,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:10 PM,10/Dec/26 6:56 PM,,,,0,control-overhead,deferred,later-consideration,nice-to-have,o-02,phase-3-backlog,smart-recovery,,,,"h2. User story
 
 As a recovery representative, I want eligible unsubmitted drafts made available for controlled assisted review, so that I can assess whether appropriate support is needed without misrepresenting an unconfirmed commitment.
 
@@ -714,7 +846,7 @@ Source: smart_recovery_to_be_v4_annotated.bpmn; O-02 Phase 1 pilot.
 
 h2. Prioritisation and readiness — Priya review 10 December
 
-MoSCoW: nice-to-have. Readiness: decision-gated. Optional after core pilot; no draft retention or real assisted review until approved. Ordinary abandonment logging remains mandatory.  
+MoSCoW: nice-to-have. Readiness: deferred — later consideration. Optional after core pilot; no draft retention or real assisted review until approved. Ordinary abandonment logging remains mandatory.    
 Original estimate: 16 person-hours (provisional planning estimate; delivery team to validate, excludes elapsed approval wait).
 
 h2. Daniel review — 10 December
@@ -723,8 +855,12 @@ Value classification: control-overhead. Labour estimate 16h × £75/h = £1200 i
 
 h2. Audit acceptance criterion
 
-Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains permitted draft-review decision/reason and disposition; no draft amount in general audit unless specifically approved, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,57600,57600,,0%,57600,57600,,,CDLT-27,CDLT-22,CDLT-11,CDLT-16,,,,,CDLT-26,,,,,,,,,,{},,0|i0004k:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,09/Dec/26 6:10 PM
-US-20 – Identify where customers abandon their journey,CDLT-26,10025,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Low,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:10 PM,10/Dec/26 11:05 AM,,,,0,dependency-gated,measurement-enabler,nice-to-have,o-02,phase-1,phase-3-backlog,smart-recovery,,,,"h2. User story
+Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains permitted draft-review decision/reason and disposition; no draft amount in general audit unless specifically approved, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.
+
+h2. Priya prototype review — 10 December 18:46
+
+Deferred from the current Phase 1 delivery baseline and Phase 4 prototype per Priya's 10 Dec 18:46 feedback. Retained solely for later consideration; 16h indicative future effort, not a current release commitment. Basic abandonment logging remains mandatory in US-16; no automated follow-up or draft retention is authorised.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,57600,57600,,0%,57600,57600,,,CDLT-27,CDLT-22,CDLT-11,CDLT-16,,,,,CDLT-26,,,,,,,,,,{},,0|i0004k:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,09/Dec/26 6:10 PM
+US-20 – Enhanced abandonment analytics (deferred),CDLT-26,10025,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Low,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,09/Dec/26 6:10 PM,10/Dec/26 6:56 PM,,,,0,deferred,later-consideration,measurement-enabler,nice-to-have,o-02,phase-3-backlog,smart-recovery,,,,"h2. User story
 
 As a portal product or recovery operations manager, I want abandonment rates broken down by journey stage and draft-review disposition, so that I can identify friction and evaluate the late-abandonment pathway.
 
@@ -742,7 +878,7 @@ Source: smart_recovery_to_be_v4_annotated.bpmn; O-02 Phase 1 pilot.
 
 h2. Prioritisation and readiness — Priya review 10 December
 
-MoSCoW: nice-to-have. Readiness: dependency-gated. Optional enhanced abandonment reporting; basic timeout/event capture remains mandatory. If draft review is deferred, report ordinary abandonment with draft disposition not applicable.  
+MoSCoW: nice-to-have. Readiness: deferred — later consideration. Optional enhanced abandonment reporting; basic timeout/event capture remains mandatory. If draft review is deferred, report ordinary abandonment with draft disposition not applicable.    
 Original estimate: 12 person-hours (provisional planning estimate; delivery team to validate, excludes elapsed approval wait).
 
 h2. Daniel review — 10 December
@@ -751,12 +887,16 @@ Value classification: measurement-enabler. Labour estimate 12h × £75/h = £900
 
 h2. Audit acceptance criterion
 
-Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains report generation, cohort, metric version and access, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,43200,43200,,0%,43200,43200,,,CDLT-28,CDLT-22,CDLT-23,,,,,,,,,,,,,,,,{},,0|i0005b:,,,10005,CDLT-6,E04 – Operational visibility and measurement,To Do,09/Dec/26 6:10 PM
-US-21 – View customer interaction history,CDLT-29,10028,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Low,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,10/Dec/26 10:13 AM,10/Dec/26 11:05 AM,10/Dec/26 10:17 AM,,,0,mock-data-only,nice-to-have,phase-3-backlog,phase-4-prototype,prototype-only,smart-recovery,,,,,"h2. User story — optional prototype concept (mock data only)
+Given the action occurs, when the approved audit record is inspected by an authorised reviewer, then it contains report generation, cohort, metric version and access, actor/system, timestamp and correlation reference as applicable, with no unauthorised data; access/retention follow CDLT-28. Verify with synthetic test evidence.
+
+h2. Priya prototype review — 10 December 18:46
+
+Deferred enhanced abandonment analytics from the current Phase 1 delivery baseline and Phase 4 prototype per Priya's 10 Dec 18:46 feedback. Retained for later consideration; 12h indicative future effort, not a current release commitment. Basic abandonment events and available basic M6 evidence remain in scope; US-17 draft disposition is not applicable.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,43200,43200,,0%,43200,43200,,,CDLT-28,CDLT-22,CDLT-23,,,,,,,,,,,,,,,,{},,0|i0005b:,,,10005,CDLT-6,E04 – Operational visibility and measurement,To Do,09/Dec/26 6:10 PM
+US-21 – View customer interaction history (deferred),CDLT-29,10028,Story,To Do,CDLT,C27-deniz-legacy-trust,software,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,,Low,,,,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,10/Dec/26 10:13 AM,10/Dec/26 6:56 PM,10/Dec/26 10:17 AM,,,0,deferred,future-mock-concept,later-consideration,nice-to-have,phase-3-backlog,prototype-only,smart-recovery,,,,"h2. User story — deferred future concept (not in current prototype)
 
 As a recovery representative, I want to view a chronological history of previous customer interactions and recovery commitments, so that I can make informed decisions without asking customers to repeat information.
 
-h2. Prototype acceptance criteria
+h2. Future mock-concept acceptance criteria (not current delivery)
 
 # Given a simulated authorised representative opens a sample account, when the mock history is displayed, then synthetic records appear chronologically with timestamps, channels, actions and outcomes; missing fields are identified.
 # Given a simulated unauthorised role, when prototype history is requested, then the mock access-denied state is shown; no real customer data is used.
@@ -768,11 +908,15 @@ Stakeholder prototype request; requester not verified. Related to BPMN Prepare/A
 
 h2. Prioritisation and readiness — Priya review 10 December
 
-MoSCoW: nice-to-have. Readiness: mock-data-only. Optional Phase 4 representative-facing read-only concept using synthetic records only; not approved Phase 1 delivery. Existing links describe prerequisites for a possible future live version only, not the mock prototype.  
+MoSCoW: nice-to-have. Readiness: deferred — later consideration. Deferred representative-facing read-only concept; not included in current Phase 4 prototype or Phase 1 delivery. Existing links describe prerequisites for a possible future live version only, not the mock prototype.    
 Original estimate: 4 person-hours (provisional planning estimate; delivery team to validate, excludes elapsed approval wait).
 
 h2. Daniel review — 10 December
 
 Value classification: prototype-only. Labour estimate 4h × £75/h = £300 indicative; sensitivity £200–£400 at £50–£100/h. Proposed delivery rates, not supplier quote; do not add to existing £85k build estimate without reconciliation.
 
-No production audit or access implementation implied: use synthetic audit examples and simulated permission states only.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,14400,14400,,0%,14400,14400,,,CDLT-28,CDLT-13,CDLT-16,,,,,,,,,,,,,,,,{},,0|i0005n:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,10/Dec/26 10:13 AM
+No production audit or access implementation implied: use synthetic audit examples and simulated permission states only.
+
+h2. Priya prototype review — 10 December 18:46
+
+Deferred — later consideration only. Not included in the current Phase 4 prototype or Phase 1 release baseline, following Priya's 10 Dec 18:46 review. The previous mock-only acceptance criteria are retained as historical future-concept criteria, not current implementation work. The 4h estimate is for a potential mock demonstration only, not live functionality; any future implementation requires separate approval and estimation. Existing blocking links relate to a possible future live version and are not current release gates.",,Deniz Yarar,712020:05f4b933-2f6c-4136-a60e-6ac54e59bf5b,14400,14400,,0%,14400,14400,,,CDLT-28,CDLT-13,CDLT-16,,,,,,,,,,,,,,,,{},,0|i0005n:,,,10004,CDLT-5,E03 – Assisted service and exception handling,To Do,10/Dec/26 10:13 AM

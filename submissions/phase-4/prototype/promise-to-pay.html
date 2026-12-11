@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make a promise to pay – Legacy Trust Bank</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-screen="S05" data-page="promise-to-pay" data-area="customer">
+<!--
+Screen: S05 Promise-to-pay capture
+Filename or state: promise-to-pay.html – capture, review and save
+User story IDs: US-05, US-06, US-07
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-11, https://sigmalabs-27.atlassian.net/browse/CDLT-12, https://sigmalabs-27.atlassian.net/browse/CDLT-13
+BPMN step or related decision: Enter promise amount and date → Validate and save promise [M2] → Promise saved?
+Key data shown: Masked account reference, intended amount (GBP), intended date, a statement that no money will be taken, review step.
+Business rule: Only a verified, eligible customer with a confirmed balance may submit a valid commitment. Each review carries a synthetic submission identifier; confirming the same submission again returns the original reference. A separate submission with a matching amount and date is not a duplicate and is recorded as a new promise (multiple active promises: unresolved business rule under T-01, CDLT-27). No payment is processed.
+Next step: Validate, review, then save the promise.
+Branch outcome: Confirmed save → S06. “Change details” on the review step → back to entry. Invalid input → inline errors, up to the illustrative limit. Limit reached, rule failure or rules unavailable → S07 automatically. Failed or uncertain save → S07. Same submission identifier already recorded → original reference returned (S06).
+Approval status: Core Phase 1 capability. Amount and date limits: Illustrative setting awaiting approval (CDLT-27 / T-01).
+-->
+<!--
+Screen: S05 Promise-to-pay capture
+Filename or state: promise-to-pay.html – validation failure
+User story IDs: US-06
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-12
+BPMN step or related decision: Validate and save promise [M2] → Promise saved? (No – failed submission)
+Key data shown: Field-level messages for a missing, non-numeric, zero or negative amount and a missing or invalid date, with the number of correction attempts left. Business-rule failures and unavailable rules show no inline errors: the customer is taken to assisted support.
+Business rule: Basic input checks are always applied. Missing or malformed input is corrected inline, up to an illustrative limit of 3 unsuccessful submissions (a demonstration assumption that Gareth has not approved, open under D01 / CDLT-12). The count is kept for the journey, survives a page refresh and counts only distinct submissions. When the limit is reached, a business rule fails, or the validation rules are unavailable, submission is blocked and assisted review starts automatically through the existing hand-off and case reuse. Entered values are not kept in the audit log or the case context. A failed validation never produces a success confirmation.
+Next step: The customer corrects the form; otherwise an automatic route to assisted support.
+Branch outcome: Corrected within the limit → review. Limit reached → S07 (reason: correction attempts exhausted). Business rule failure → S07 (reason: business rule failed, naming the rule). Rules unavailable → S07 (reason: could not be validated).
+Approval status: Core Phase 1 capability. Amount and date limits and the correction-attempt limit: illustrative settings awaiting approval (CDLT-27 / T-01, D01).
+-->
+<!--
+Screen: S05 Promise-to-pay capture
+Filename or state: promise-to-pay.html – failed or uncertain save
+User story IDs: US-07, US-09
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-13, https://sigmalabs-27.atlassian.net/browse/CDLT-15
+BPMN step or related decision: Promise saved? (No – failed submission) → Prepare hand-off: context and reason [M4]
+Key data shown: No confirmation. The customer is routed to support with the failure reason. A confirmed failure says “Your promise was not recorded, so nothing has been saved.” An uncertain write says “We could not confirm whether your promise was recorded. A representative will need to review this before you submit another promise.” and is shown as awaiting reconciliation; the unconfirmed values are labelled as not a saved promise.
+Business rule: Success is shown only after the promise is confirmed as recorded. A failed or uncertain write creates no promise record. The model distinguishes only a failed submission; “uncertain” is treated the same way, except that after an uncertain write no further promise write is attempted for that account until it is reconciled (reconciliation itself is outside this prototype, CDLT-28 / T-02).
+Next step: Automatic route to assisted support.
+Branch outcome: Failed save → S07 (reason: promise recording failed). Uncertain write → S07 (reason: awaiting reconciliation). A later submission after an uncertain write → blocked, audited, and routed to the existing awaiting-reconciliation case (no new case, no promise).
+Approval status: Core Phase 1 capability. Persistence and retry rules depend on CDLT-28 / T-02.
+-->
+<main id="main" class="narrow">
+  <div id="view">
+
+  </div>
+  <noscript><p>This portal needs JavaScript to run.</p></noscript>
+</main>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

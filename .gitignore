@@ -10,11 +10,12 @@ Thumbs.db
 *.bak
 
 # Export artifacts
-*.png
 *.jpg
 *.jpeg
-*.pdf
 
 # Tool settings
 .vscode/
 .idea/
+
+# Unrelated workshop material
+workshop/

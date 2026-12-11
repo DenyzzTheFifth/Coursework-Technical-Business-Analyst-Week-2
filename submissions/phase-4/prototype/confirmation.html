@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your promise is recorded – Legacy Trust Bank</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-screen="S06" data-page="confirmation" data-area="customer">
+<!--
+Screen: S06 Confirmation
+Filename or state: confirmation.html – saved promise
+User story IDs: US-02, US-07, US-08, US-01, US-16
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-8, https://sigmalabs-27.atlassian.net/browse/CDLT-13, https://sigmalabs-27.atlassian.net/browse/CDLT-14, https://sigmalabs-27.atlassian.net/browse/CDLT-7, https://sigmalabs-27.atlassian.net/browse/CDLT-22
+BPMN step or related decision: Promise saved? (Yes) → Show saved promise confirmation [M3] → Promise recorded
+Key data shown: Promise reference, account reference, confirmed amount, intended date, submission timestamp, next steps; “Your promise to pay has been recorded. No payment has been taken.” A “Log out” button is in the header.
+Business rule: Confirmation appears only when the promise has been recorded and shows the stored values. A promise is a commitment, not a payment. Completing the transaction does not end the verified session (US-01); only “Log out” or inactivity expiry (US-16) does.
+Next step: “Return to my account” clears temporary form state and opens the personalised account summary (S03) without verifying again. The saved promise, case records and audit events are kept.
+Branch outcome: Saved promise → Return to my account → S03. No saved promise → redirected away. Inactivity on this page ends the session (no abandonment is logged) → S14.
+Approval status: Core Phase 1 capability.
+-->
+<!--
+Screen: S06 Confirmation
+Filename or state: confirmation.html – duplicate submission
+User story IDs: US-07, US-08
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-13, https://sigmalabs-27.atlassian.net/browse/CDLT-14
+BPMN step or related decision: Promise saved? (Yes – existing) → Show saved promise confirmation [M3]
+Key data shown: The original promise reference with a note that no second promise was created.
+Business rule: Confirming the same submission again (same synthetic submission identifier, for example a repeated confirmation click or Back then confirm) returns the original reference; no duplicate record is created. A separate submission with a matching amount and date is not a duplicate and gets its own reference (multiple active promises: unresolved business rule under T-01, CDLT-27).
+Next step: As S06 – “Return to my account” opens S03; no new promise is created.
+Branch outcome: Same submission identifier → original confirmation with “This submission was already recorded”.
+Approval status: Core Phase 1 capability.
+-->
+<main id="main" class="narrow">
+  <div id="view">
+
+  </div>
+  <noscript><p>This portal needs JavaScript to run.</p></noscript>
+</main>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

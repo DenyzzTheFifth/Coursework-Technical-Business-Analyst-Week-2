@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Session ended – Legacy Trust Bank</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-screen="S14" data-page="session-expired" data-area="customer">
+<!--
+Screen: S14 Session expired and abandonment
+Filename or state: session-expired.html – inactivity
+User story IDs: US-16
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-22
+BPMN step or related decision: Inactivity timeout (boundary events on Enter verification details / Choose promise, plan query or help / Enter promise amount and date) → Abandonment → Log abandonment and last step [M6] → Verified draft amount available and review permitted? (No / unknown) → Abandoned; no assisted review
+Key data shown: A neutral “session ended” message. The abandonment record (stage, last completed step) appears in the staff report.
+Business rule: After a period of inactivity the session ends; further submission is refused; the last completed step is recorded once; no promise, reminder or draft-review case is created. Previously saved promises, cases and audit events are kept, and the customer must verify again. Inactivity on a completion page (confirmation, assisted support, no overdue balance, payment plan information) also ends the session but logs no abandonment. The model's “Yes” branch (conditional review of a verified, unsubmitted draft, US-17) is deferred and not demonstrated.
+Next step: “Start again and verify”.
+Branch outcome: Inactivity at verification, action selection or promise entry → ordinary abandonment.
+Approval status: Core Phase 1 capability. Timeout length: illustrative setting awaiting approval (CDLT-27 / T-01). US-17 draft-review branch deferred.
+-->
+<!--
+Screen: S14 Session expired and abandonment
+Filename or state: session-expired.html – restart
+User story IDs: US-16
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-22
+BPMN step or related decision: Abandoned; no assisted review → Enter verification details (restart)
+Key data shown: Restart control.
+Business rule: A restart requires verification again.
+Next step: Restart → S02.
+Branch outcome: Restart → verification.
+Approval status: Core Phase 1 capability.
+-->
+<main id="main" class="narrow">
+  <div id="view">
+
+  </div>
+  <noscript><p>This portal needs JavaScript to run.</p></noscript>
+</main>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

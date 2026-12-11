@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compliance and legal hold – Legacy Trust Bank</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-screen="S13" data-page="compliance-review" data-area="staff">
+<!--
+Screen: S13 Compliance and legal hold
+Filename or state: compliance-review.html – flag and pending hold
+User story IDs: US-15
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-21
+BPMN step or related decision: Escalation required? (Compliance / legal) → Flag compliance / legal review – route TBD → Legal route pending confirmation
+Key data shown: Flag reason, current named owner, pending-review status, flag timestamp, elapsed pending time, review-due status against an illustrative one-business-day threshold, clearance outstanding.
+Business rule: Flagged cases stay on hold pending authorised handling. The review-due threshold only prompts review or escalation: it never resolves the case, removes the hold or transfers ownership. There is no control that clears a hold.
+Next step: Wait for authorised review (outside this system).
+Branch outcome: Flag → pending hold; clearance outstanding.
+Approval status: Core Phase 1 capability. Flag criteria, review-due threshold, recipient and legal workflow: illustrative setting awaiting approval (open dependency for the compliance lead).
+-->
+<!--
+Screen: S13 Compliance and legal hold
+Filename or state: compliance-review.html – customer self-service blocked
+User story IDs: US-15
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-21
+BPMN step or related decision: Legal route pending confirmation (do not progress self-service)
+Key data shown: A customer on a held account sees only the neutral “account under review” page (S07C).
+Business rule: The customer cannot resume self-service whilst the hold is active.
+Next step: The customer can only return to the account-under-review state or log out.
+Branch outcome: Hold → blocked.
+Approval status: Core Phase 1 capability.
+-->
+<!--
+Screen: S13 Compliance and legal hold
+Filename or state: compliance-review.html – coexisting manager referral
+User story IDs: US-13, US-15
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-19, https://sigmalabs-27.atlassian.net/browse/CDLT-21
+BPMN step or related decision: Escalation required? → Send actionable manager task + Flag compliance / legal review (precedence not specified in the model)
+Key data shown: A note that the compliance hold is applied first and a recorded manager referral cannot be accepted until clearance.
+Business rule: Precedence is an illustrative assumption: the model states precedence is not specified. Manager acceptance and the ownership transfer that follows it are paused while a hold is active. A representative-to-representative transfer offer is not paused by the hold (the hold itself is unaffected). Gareth supports such transfers only while the hold stays intact, the recipient is authorised and explicitly accepts, and the current owner stays responsible until then; Daniel must confirm this under D02. It is not approved policy.
+Next step: Await authorised clearance.
+Branch outcome: Hold + referral → referral recorded, transfer paused.
+Approval status: Precedence rule awaiting approval (CDLT-27 / T-01).
+-->
+<main id="main" class="">
+  <div id="view">
+
+  </div>
+  <noscript><p>This portal needs JavaScript to run.</p></noscript>
+</main>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

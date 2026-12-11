@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your account – Legacy Trust Bank</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-screen="S03" data-page="account-summary" data-area="customer">
+<!--
+Screen: S03 Account summary
+Filename or state: account-summary.html – confirmed outstanding balance
+User story IDs: US-02, US-03, US-01, US-07, US-08, US-09
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-8, https://sigmalabs-27.atlassian.net/browse/CDLT-9, https://sigmalabs-27.atlassian.net/browse/CDLT-7, https://sigmalabs-27.atlassian.net/browse/CDLT-13, https://sigmalabs-27.atlassian.net/browse/CDLT-14, https://sigmalabs-27.atlassian.net/browse/CDLT-15
+BPMN step or related decision: Display account and overdue balance [M1] → Overdue balance outstanding? (Yes) → Pilot eligible?
+Key data shown: Masked account reference, name, account status, confirmed overdue balance, confirmed payments, any recorded promise (labelled as not a payment) and any outstanding assisted-support request (case reference, reason, hand-off status). Failed promise saves appear only as support requests marked “The promise was not recorded”; uncertain saves appear marked “We could not confirm whether the promise was recorded. A representative will review this before you submit another promise.” A “Log out” button is in the header. This is the return point for “Return to my account”.
+Business rule: A balance is shown only when confirmed. Promises and payments are kept distinct, and recording a promise never reduces the overdue balance. This is not an interaction history (US-21 deferred). The session stays verified until explicit log out or inactivity expiry (US-16). Compliance-hold accounts are returned to the account-under-review state instead.
+Next step: “Continue” opens eligibility assessment and next-action choice.
+Branch outcome: Confirmed outstanding and eligible → S04. Confirmed outstanding but not eligible or eligibility unknown → automatic assisted-service hand-off (S03 not-eligible state below).
+Approval status: Core Phase 1 capability. Balance data feed depends on CDLT-28 / T-02.
+-->
+<!--
+Screen: S03 Account summary
+Filename or state: account-summary.html – confirmed settled / zero overdue balance
+User story IDs: US-02, US-03
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-8, https://sigmalabs-27.atlassian.net/browse/CDLT-9
+BPMN step or related decision: Display account and overdue balance [M1] → Overdue balance outstanding? (No – confirmed) → Show no overdue balance / settled status
+Key data shown: Masked account reference, name, status “Up to date”, confirmed £0.00 overdue balance.
+Business rule: A confirmed settled account never creates a promise or collections case.
+Next step: “Continue” opens the no-overdue-balance page.
+Branch outcome: Settled → S09.
+Approval status: Core Phase 1 capability.
+-->
+<!--
+Screen: S03 Account summary
+Filename or state: account-summary.html – missing, inconsistent or uncertain balance
+User story IDs: US-02, US-03, US-09, US-10
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-8, https://sigmalabs-27.atlassian.net/browse/CDLT-9, https://sigmalabs-27.atlassian.net/browse/CDLT-15, https://sigmalabs-27.atlassian.net/browse/CDLT-16
+BPMN step or related decision: Overdue balance outstanding? (Unknown) → Balance uncertain → Prepare hand-off: context and reason [M4]
+Key data shown: Masked account reference, name, status “Unavailable”, balance “Unavailable”. On the first evaluation in a session the customer is taken straight to assisted support (S07); on later visits this page shows the restricted state and the open support request.
+Business rule: An unknown balance is never shown as £0 and settlement is never asserted. Promise capture is blocked. The hand-off starts automatically, once per session, with the reason, journey stage, balance state and delivery status; an existing open case for the same account and concern is reused. No customer request is needed (CDLT-9). It is not specialist or legal routing: it uses the simulated representative queue.
+Next step: Automatic route to S07 on first evaluation; afterwards “General support” and the listed support request.
+Branch outcome: Uncertain balance → S07 (reason: uncertain balance), automatically. Repeat visit, refresh or Back in the same session → this page, with no new case.
+Approval status: Core Phase 1 capability.
+-->
+<!--
+Screen: S03 Account summary
+Filename or state: account-summary.html – not eligible or unknown eligibility
+User story IDs: US-02, US-03, US-04, US-09, US-10
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-8, https://sigmalabs-27.atlassian.net/browse/CDLT-9, https://sigmalabs-27.atlassian.net/browse/CDLT-10, https://sigmalabs-27.atlassian.net/browse/CDLT-15, https://sigmalabs-27.atlassian.net/browse/CDLT-16
+BPMN step or related decision: Overdue balance outstanding? (Yes) → Pilot eligible? (No – assisted service) → Prepare hand-off: context and reason [M4]
+Key data shown: Masked account reference, name, status, confirmed overdue balance, “Online promises aren’t available for this account” and the listed support request; no Continue button. On the first evaluation in a session the customer is taken straight to assisted support (S07).
+Business rule: Ineligible and unknown-eligibility accounts cannot reach promise capture (direct URL access is also blocked). The model has one “No” branch, so unknown is treated as not eligible and recorded as its own reason. The hand-off starts automatically, once per session, with the reason, journey stage, balance, eligibility decision and delivery status; an existing open case is reused. It is not specialist or legal routing.
+Next step: Automatic route to S07 on first evaluation; afterwards “General support” and the listed support request.
+Branch outcome: Not eligible → S07 (reason: ineligible). Unknown → S07 (reason: unknown eligibility). Repeat visit, refresh or Back in the same session → this page, with no new case.
+Approval status: Core Phase 1 capability. Eligibility rules to be confirmed (CDLT-27 / T-01).
+-->
+<main id="main" class="narrow">
+  <div id="view">
+
+  </div>
+  <noscript><p>This portal needs JavaScript to run.</p></noscript>
+</main>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

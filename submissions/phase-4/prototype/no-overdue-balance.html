@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>No overdue balance – Legacy Trust Bank</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-screen="S09" data-page="no-overdue-balance" data-area="customer">
+<!--
+Screen: S09 No overdue balance
+Filename or state: no-overdue-balance.html
+User story IDs: US-02, US-03, US-01
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-8, https://sigmalabs-27.atlassian.net/browse/CDLT-9, https://sigmalabs-27.atlassian.net/browse/CDLT-7
+BPMN step or related decision: Overdue balance outstanding? (No – confirmed) → Show no overdue balance / settled status → No collections action needed
+Key data shown: A message that no overdue payment is currently required, general support guidance, “Return to my account” option.
+Business rule: No promise and no collections case is created for a confirmed settled account. The verified session continues; only “Log out” or inactivity expiry ends it.
+Next step: “Return to my account” opens the account summary (S03).
+Branch outcome: Settled → Return to my account → S03.
+Approval status: Core Phase 1 capability.
+-->
+<main id="main" class="narrow">
+  <div id="view">
+    <h1 id="page-title">You don’t have an overdue payment</h1>
+    <div class="msg msg-ok" role="status"><span class="ico" aria-hidden="true">✔</span><div><strong>No overdue payment is currently required</strong><p>Our records show nothing overdue on this account, so there’s nothing for you to do here.</p></div></div>
+    <div class="card"><h2>Need anything else?</h2><p>If you think this is wrong or have another question, general support can help: <strong>0000 000 0000</strong> <span class="small muted">(placeholder – not a working number)</span>.</p></div>
+    <div class="btn-row"><button type="button" class="btn btn-primary" id="finish">Return to my account</button><a class="btn btn-secondary" href="index.html#support">General support</a></div>
+  </div>
+  <noscript><p>This portal needs JavaScript to run.</p></noscript>
+</main>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

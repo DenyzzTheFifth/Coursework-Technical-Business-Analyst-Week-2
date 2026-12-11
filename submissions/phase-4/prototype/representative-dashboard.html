@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Representative worklist – Legacy Trust Bank</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-screen="S11" data-page="representative-dashboard" data-area="staff">
+<!--
+Screen: S11 Representative worklist and case review
+Filename or state: representative-dashboard.html – authorised staff
+User story IDs: US-10, US-11, US-12
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-16, https://sigmalabs-27.atlassian.net/browse/CDLT-17, https://sigmalabs-27.atlassian.net/browse/CDLT-18
+BPMN step or related decision: Prepare hand-off: context and reason [M4] → Review context and accept case → Record owner and follow-up due date [M5]
+Key data shown: Case reference, masked account, hand-off reason, stage and context, status, assigned representative, follow-up due date (or “Required – not set”), acceptance status, created time, an “Outstanding failures” summary and per-row notes for failed hand-offs, failed manager referrals and exhausted retries. The case panel adds the failure reason, hand-off and referral attempt history and the escalation status.
+Business rule: Only signed-in, authorised staff see case information. Every outstanding case keeps a follow-up requirement. Outstanding failures stay visible on the worklist, not only in the audit log; the exhausted-retry state reads “Unresolved — senior escalation recipient, channel and SLA not agreed.” and names no recipient, SLA or monitoring role. Who monitors the live worklist and the queue capacity are open decisions (D03, D07).
+Next step: Accept, offer transfer, set follow-up, handle standard assistance, request manager intervention, flag compliance/legal concern.
+Branch outcome: Accept → owner recorded. Case owned by someone else → no action controls (owner retained). Standard assistance → “Standard assistance in progress” (case stays open). Failed hand-off → shown as “Hand-off failed” and outstanding. Manager request → S12. Compliance flag → S13.
+Approval status: Core Phase 1 capability. Permissions, queues and training to be confirmed (CDLT-28 / T-02, CDLT-30 / T-03).
+-->
+<!--
+Screen: S11 Representative worklist and case review
+Filename or state: representative-dashboard.html – account without permission
+User story IDs: US-11
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-17
+BPMN step or related decision: Review context and accept case (access check – not itself modelled)
+Key data shown: “Access denied” only – no case, account or customer information.
+Business rule: A staff account without case permissions must not see protected case information.
+Next step: Sign out or use an authorised account.
+Branch outcome: No permission → access denied (event recorded).
+Approval status: Core Phase 1 capability. Production access control to be confirmed (CDLT-28 / T-02).
+-->
+<!--
+Screen: S11 Representative worklist and case review
+Filename or state: representative-dashboard.html – ownership and transfer
+User story IDs: US-12
+Jira issue links: https://sigmalabs-27.atlassian.net/browse/CDLT-18
+BPMN step or related decision: Review context and accept case → Record owner and follow-up due date [M5]
+Key data shown: Current owner, pending transfer offers, follow-up due dates.
+Business rule: The current owner remains responsible until the recipient explicitly accepts a transfer; delivering an offer does not change ownership. Only the owner can change an owned case. A transfer of a compliance-held case (to an authorised representative only, with explicit acceptance) leaves the hold, the original flag reason, the flag time and the review obligation unchanged and never allows self-service to progress. This is synthetic behaviour that is not approved policy: Daniel must confirm it under D02.
+Next step: Offer a transfer; the recipient accepts explicitly.
+Branch outcome: Offer → pending (owner unchanged). Recipient accepts → ownership changes (audited).
+Approval status: Core Phase 1 capability.
+-->
+<main id="main" class="">
+  <div id="view">
+
+  </div>
+  <noscript><p>This portal needs JavaScript to run.</p></noscript>
+</main>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
